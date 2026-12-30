@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="英語考前特訓" />
+  <title>Unit 3 & 4 英語考前特訓營 | Mission Control</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#F4F6FA',
+            cobalt: '#2563EB',
+            tealacc: '#0D9488',
+            emeraldacc: '#10B981',
+            coral: '#EF4444',
+            amberacc: '#F59E0B',
+            ink: '#0F172A',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       iPad 8 / iPadOS Safari Core Optimizations
+       ========================================= */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F4F6FA;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    button, .tap-target {
+      touch-action: manipulation;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tactile Switch / Duolingo 3D Button Style */
+    .btn-3d {
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+
+    .btn-3d-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      border: 2px solid #1D4ED8;
+      box-shadow: 0 4px 0 #1E40AF;
+    }
+    .btn-3d-blue:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1E40AF;
+    }
+
+    .btn-3d-teal {
+      background-color: #0D9488;
+      color: #FFFFFF;
+      border: 2px solid #0F766E;
+      box-shadow: 0 4px 0 #115E59;
+    }
+    .btn-3d-teal:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #115E59;
+    }
+
+    .btn-3d-emerald {
+      background-color: #10B981;
+      color: #FFFFFF;
+      border: 2px solid #059669;
+      box-shadow: 0 4px 0 #047857;
+    }
+    .btn-3d-emerald:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #047857;
+    }
+
+    .btn-3d-amber {
+      background-color: #F59E0B;
+      color: #FFFFFF;
+      border: 2px solid #D97706;
+      box-shadow: 0 4px 0 #B45309;
+    }
+    .btn-3d-amber:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #B45309;
+    }
+
+    .btn-3d-coral {
+      background-color: #EF4444;
+      color: #FFFFFF;
+      border: 2px solid #DC2626;
+      box-shadow: 0 4px 0 #B91C1C;
+    }
+    .btn-3d-coral:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #B91C1C;
+    }
+
+    /* Elevated Mission Card */
+    .mission-card {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 #E2E8F0;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .mission-card:active {
+      transform: translateY(2px);
+    }
+
+    /* Quiz Full-Viewport Container (100dvh, zero scroll on iPad 8) */
+    .quiz-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Custom QWERTY Keyboard */
+    .kb-key {
+      min-height: 46px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+      transition: transform 0.05s ease, box-shadow 0.05s ease, background-color 0.08s ease;
+    }
+    .kb-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
+      background-color: #EFF6FF;
+      border-color: #93C5FD;
+    }
+    .kb-key-fn {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      box-shadow: 0 3px 0 #94A3B8;
+      font-size: 0.95rem;
+    }
+    .kb-key-fn.active-shift {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+      box-shadow: 0 3px 0 #1E40AF;
+    }
+
+    /* Blinking cursor for custom answer display */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .caret-blink {
+      display: inline-block;
+      width: 3px;
+      height: 1.3em;
+      background-color: #2563EB;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 1s infinite;
+    }
+
+    /* Letter diff styling */
+    .diff-ok {
+      color: #059669;
+      background: #D1FAE5;
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+    .diff-err {
+      color: #DC2626;
+      background: #FEE2E2;
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* Compact adjustments for iPad Landscape (810px height) */
+    @media (max-height: 820px) {
+      .kb-key {
+        min-height: 44px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Scrollbar clean styling for modals & review lists */
+    .nice-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .nice-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-slatebg text-ink antialiased">
+
+  <!-- Root App Container -->
+  <div id="app" class="min-h-screen w-full"></div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-root" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-200 opacity-0"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CURRICULUM & QUESTION BANK (Unit 3, Unit 4, Review 2, CLIL Reading 2)
+       ========================================================================== */
+    const CURRICULUM = [
+      {
+        day: 1,
+        code: 'DAY 01',
+        title: 'Unit 3 穿搭基礎',
+        subtitle: '服飾單複數 × What is/are ... wearing?',
+        pages: 'p.38–41',
+        accent: 'blue',
+        flashcards: [
+          { en: 'wear', zh: '穿；戴 (動詞)', tag: '動詞', ex: 'I wear a coat.' },
+          { en: 'cap', zh: '鴨舌帽 (單數 +a)', tag: '單數', ex: 'a red cap' },
+          { en: 'scarf', zh: '圍巾 (單數 +a)', tag: '單數', ex: 'a pink scarf' },
+          { en: 'blouse', zh: '女式襯衫 (單數 +a)', tag: '單數', ex: 'a white blouse' },
+          { en: 'vest', zh: '背心 (單數 +a)', tag: '單數', ex: 'a green vest' },
+          { en: 'sweater', zh: '毛衣 (單數 +a)', tag: '單數', ex: 'a blue sweater' },
+          { en: 'coat', zh: '外套 (單數 +a)', tag: '單數', ex: 'a black coat' },
+          { en: 'pajamas', zh: '睡衣 (恆複數，不加 a)', tag: '複數', ex: 'gray pajamas' },
+          { en: 'jeans', zh: '牛仔褲 (恆複數，不加 a)', tag: '複數', ex: 'blue jeans' },
+          { en: 'boots', zh: '靴子 (複數，不加 a)', tag: '複數', ex: 'brown boots' },
+          { en: 'sneakers', zh: '球鞋 (複數，不加 a)', tag: '複數', ex: 'black sneakers' },
+          { en: 'slippers', zh: '拖鞋 (複數，不加 a)', tag: '複數', ex: 'red slippers' },
+        ],
+        grammarCard: {
+          title: 'Day 1 核心文法防錯卡',
+          rules: [
+            { label: '問答句型', text: 'What are you / is he / is she / are they wearing? → I’m / He is / She is / They are wearing ...' },
+            { label: '單數服飾必加 a', text: '冠詞 a 一定要放在「顏色前面」！正確：a white blouse（錯誤：white a blouse）。' },
+            { label: '複數服飾不加 a', text: '成雙或兩條褲管的服飾（pajamas, jeans, boots, sneakers, slippers）直接接顏色：blue jeans, red slippers。' },
+          ]
+        },
+        questions: [
+          // 6 listen_spell
+          { id: 'd1_ls1', type: 'listen_spell', cat: 'vocab', audio: 'wear', answer: 'wear', context: 'I ____ a blue coat in winter.', hintZh: '穿；戴', exp: 'wear (穿/戴) 注意拼法為 w-e-a-r，不是 where。' },
+          { id: 'd1_ls2', type: 'listen_spell', cat: 'vocab', audio: 'scarf', answer: 'scarf', context: 'She is wearing a pink ____.', hintZh: '圍巾', exp: 'scarf (圍巾) 字尾是 f。' },
+          { id: 'd1_ls3', type: 'listen_spell', cat: 'vocab', audio: 'blouse', answer: 'blouse', context: 'Mom is wearing a white ____.', hintZh: '女式襯衫', exp: 'blouse (女式襯衫) 中間是 ou，字尾有不發音的 e。' },
+          { id: 'd1_ls4', type: 'listen_spell', cat: 'vocab', audio: 'sweater', answer: 'sweater', context: 'He is wearing a warm ____.', hintZh: '毛衣', exp: 'sweater (毛衣) 開頭是 sw + ea + ter。' },
+          { id: 'd1_ls5', type: 'listen_spell', cat: 'vocab', audio: 'pajamas', answer: 'pajamas', context: 'They are wearing gray ____.', hintZh: '睡衣 (複數)', exp: 'pajamas (睡衣) 恆為複數，字尾一定要加 s。' },
+          { id: 'd1_ls6', type: 'listen_spell', cat: 'vocab', audio: 'slippers', answer: 'slippers', context: 'Mario is wearing red ____.', hintZh: '拖鞋 (複數)', exp: 'slippers (拖鞋) 有兩個 p，且成雙加 s。' },
+          // 6 zh_to_en
+          { id: 'd1_ze1', type: 'zh_to_en', cat: 'vocab', promptZh: '鴨舌帽', formCue: '單數名詞', answer: 'cap', exp: 'cap 是鴨舌帽（有帽簷）。' },
+          { id: 'd1_ze2', type: 'zh_to_en', cat: 'vocab', promptZh: '背心', formCue: '單數名詞', answer: 'vest', exp: 'vest (背心) 拼法為 v-e-s-t。' },
+          { id: 'd1_ze3', type: 'zh_to_en', cat: 'vocab', promptZh: '外套', formCue: '單數名詞', answer: 'coat', exp: 'coat (外套) 中間是 oa。' },
+          { id: 'd1_ze4', type: 'zh_to_en', cat: 'vocab', promptZh: '牛仔褲', formCue: '複數名詞', answer: 'jeans', exp: 'jeans (牛仔褲) 有兩條褲管，一定要加 s。' },
+          { id: 'd1_ze5', type: 'zh_to_en', cat: 'vocab', promptZh: '靴子', formCue: '複數名詞', answer: 'boots', exp: 'boots (靴子) 中間是 oo，成雙加 s。' },
+          { id: 'd1_ze6', type: 'zh_to_en', cat: 'vocab', promptZh: '球鞋', formCue: '複數名詞', answer: 'sneakers', exp: 'sneakers (球鞋) 拼法為 s-n-e-a-k-e-r-s。' },
+          // 4 mcq
+          {
+            id: 'd1_mc1', type: 'mcq', cat: 'grammar',
+            prompt: '選出文法與語序完全正確的句子：',
+            options: ['She is wearing a white blouse.', 'She is wearing white a blouse.', 'She is wearing white blouse.', 'She is wearing a white blouses.'],
+            answer: 'She is wearing a white blouse.',
+            exp: 'blouse 是單數名詞，冠詞 a 必須放在顏色前面：a white blouse。'
+          },
+          {
+            id: 'd1_mc2', type: 'mcq', cat: 'grammar',
+            prompt: 'What is Mario wearing?（提示：紅拖鞋）',
+            options: ['Mario is wearing red slippers.', 'Mario is wearing a red slippers.', 'Mario are wearing red slippers.', 'Mario is wearing red slipper.'],
+            answer: 'Mario is wearing red slippers.',
+            exp: 'Mario 為第三人稱單數用 is；slippers 為複數，前面不可加 a。'
+          },
+          {
+            id: 'd1_mc3', type: 'mcq', cat: 'grammar',
+            prompt: 'What are they wearing?（提示：灰睡衣）',
+            options: ['They are wearing gray pajamas.', 'They is wearing gray pajamas.', 'They are wearing a gray pajamas.', 'They are wearing gray pajama.'],
+            answer: 'They are wearing gray pajamas.',
+            exp: '主詞 They 搭配 are；pajamas 為複數名詞，前面不加 a。'
+          },
+          {
+            id: 'd1_mc4', type: 'mcq', cat: 'grammar',
+            prompt: 'Is that your dog, Lucky? What ____ he wearing?',
+            options: ['is', 'are', 'am', 'do'],
+            answer: 'is',
+            exp: '主詞 he 為單數，現在進行式搭配 be 動詞 is。'
+          },
+          // 2 fill_blank
+          {
+            id: 'd1_fb1', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'What ', sentenceAfter: ' she wearing? — She is wearing blue jeans.',
+            cue: '填入正確的 be 動詞',
+            answer: 'is',
+            exp: '主詞是 she（單數），所以用 is。'
+          },
+          {
+            id: 'd1_fb2', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: "I'm wearing ", sentenceAfter: ' yellow scarf.',
+            cue: '填入正確冠詞（不需填寫請打 none，但這題需要喔！）',
+            answer: 'a',
+            exp: 'scarf 是單數服飾，顏色 yellow 前面要加冠詞 a。'
+          },
+          // 2 unscramble
+          {
+            id: 'd1_us1', type: 'unscramble', cat: 'unscramble',
+            promptZh: '他正穿著一件毛衣。',
+            tiles: ['wearing', 'He', 'sweater.', 'is', 'a'],
+            answer: 'He is wearing a sweater.',
+            exp: '句型順序：主詞 He + is wearing + a sweater.'
+          },
+          {
+            id: 'd1_us2', type: 'unscramble', cat: 'unscramble',
+            promptZh: '她正穿著藍色牛仔褲。',
+            tiles: ['blue', 'She', 'jeans.', 'wearing', 'is'],
+            answer: 'She is wearing blue jeans.',
+            exp: 'jeans 為複數不加 a，順序為 She is wearing blue jeans.'
+          }
+        ]
+      },
+      {
+        day: 2,
+        code: 'DAY 02',
+        title: 'Unit 3 物品歸屬＋發音',
+        subtitle: 'Which ... is/are? × 所有格代名詞 × /aɪ/',
+        pages: 'p.42–45',
+        accent: 'teal',
+        flashcards: [
+          { en: 'mine', zh: '我的 (東西)', tag: '所有格代名詞', ex: 'The white cap is mine.' },
+          { en: 'yours', zh: '你的 / 你們的 (東西)', tag: '所有格代名詞', ex: 'Which cap is yours?' },
+          { en: 'his', zh: '他的 (東西)', tag: '所有格代名詞', ex: 'The green coat is his.' },
+          { en: 'hers', zh: '她的 (東西)', tag: '所有格代名詞', ex: 'The orange blouse is hers.' },
+          { en: 'ours', zh: '我們的 (東西)', tag: '所有格代名詞', ex: 'Which sweaters are ours?' },
+          { en: 'theirs', zh: '他們的 (東西)', tag: '所有格代名詞', ex: 'The green vests are theirs.' },
+          { en: 'pie / tie', zh: '派 / 領帶 (ie 發 /aɪ/)', tag: 'Phonics /aɪ/', ex: 'pie, tie' },
+          { en: 'vine / ice', zh: '藤蔓 / 冰 (i_e 發 /aɪ/)', tag: 'Phonics /aɪ/', ex: 'vine, ice' },
+          { en: 'knight / light', zh: '騎士 / 燈光 (igh 發 /aɪ/)', tag: 'Phonics /aɪ/', ex: 'knight, light' },
+          { en: 'kilt', zh: '蘇格蘭裙 (p.45)', tag: '閱讀重點', ex: 'Men in Scotland wear kilts.' },
+          { en: 'soldiers', zh: '士兵 (p.45)', tag: '閱讀重點', ex: 'Soldiers wore fustanellas.' },
+        ],
+        grammarCard: {
+          title: 'Day 2 核心文法防錯卡',
+          rules: [
+            { label: '單複數對應', text: '單數用 is（Which cap is yours?）；複數用 are（Which vests / jeans / pajamas are theirs?）。' },
+            { label: '人稱互換規則', text: '問 yours → 答 mine；問 ours → 答 yours；問 Ken’s → 答 his；問 Jill’s → 答 hers。' },
+            { label: '名詞所有格撇號', text: '單數人名加 ’s（Sam’s, Ming’s）；字尾已有 s 的複數名詞直接加 ’（the girls’, the boys’）。' },
+          ]
+        },
+        questions: [
+          // 7 listen_spell
+          { id: 'd2_ls1', type: 'listen_spell', cat: 'vocab', audio: 'mine', answer: 'mine', context: 'The white cap is ____. (我的)', hintZh: '我的(東西)', exp: 'mine = my + 名詞，表示「我的東西」。' },
+          { id: 'd2_ls2', type: 'listen_spell', cat: 'vocab', audio: 'yours', answer: 'yours', context: 'Which coat is ____? (你的)', hintZh: '你的(東西)', exp: 'yours 字尾一定要加 s。' },
+          { id: 'd2_ls3', type: 'listen_spell', cat: 'vocab', audio: 'theirs', answer: 'theirs', context: 'The green vests are ____. (他們的)', hintZh: '他們的(東西)', exp: 'theirs = their + s。' },
+          { id: 'd2_ls4', type: 'listen_spell', cat: 'vocab', audio: 'pie', answer: 'pie', context: 'I want to eat apple ____.', hintZh: '派 (ie 發 /aɪ/)', exp: 'pie 使用 ie 拼出長母音 /aɪ/。' },
+          { id: 'd2_ls5', type: 'listen_spell', cat: 'vocab', audio: 'vine', answer: 'vine', context: 'A green ____ grows on the wall.', hintZh: '藤蔓 (i_e 發 /aɪ/)', exp: 'vine 使用 i_e 拼出長母音 /aɪ/。' },
+          { id: 'd2_ls6', type: 'listen_spell', cat: 'vocab', audio: 'knight', answer: 'knight', context: 'The brave ____ rides a horse.', hintZh: '騎士 (igh 發 /aɪ/)', exp: 'knight (騎士) 字首有不發音的 k，中間是 igh。' },
+          { id: 'd2_ls7', type: 'listen_spell', cat: 'vocab', audio: 'light', answer: 'light', context: 'Please turn on the ____.', hintZh: '燈光 (igh 發 /aɪ/)', exp: 'light 使用 igh 拼出長母音 /aɪ/。' },
+          // 4 mcq
+          {
+            id: 'd2_mc1', type: 'mcq', cat: 'grammar',
+            prompt: 'Which vests ____ theirs?',
+            options: ['are', 'is', 'am', 'be'],
+            answer: 'are',
+            exp: 'vests 是複數名詞，所以 be 動詞要用 are。'
+          },
+          {
+            id: 'd2_mc2', type: 'mcq', cat: 'grammar',
+            prompt: '選出「粉紅色帽子是那些女孩們的」的正確寫法：',
+            options: ["The pink hats are the girls'.", "The pink hats are the girl's.", "The pink hats are the girls.", "The pink hats is the girls'."],
+            answer: "The pink hats are the girls'.",
+            exp: '複數名詞 the girls 字尾已有 s，所有格直接加撇號：the girls’。'
+          },
+          {
+            id: 'd2_mc3', type: 'mcq', cat: 'grammar',
+            prompt: '選出「灰色睡衣是 Sam 的」的正確寫法：',
+            options: ["The gray pajamas are Sam's.", "The gray pajamas is Sam's.", "The gray pajama are Sam's.", "The gray pajamas are Sams."],
+            answer: "The gray pajamas are Sam's.",
+            exp: 'pajamas 恆為複數配 are；單數人名 Sam 所有格加 ’s。'
+          },
+          {
+            id: 'd2_mc4', type: 'mcq', cat: 'grammar',
+            prompt: 'Phonics 押韻辨識：哪一個字與 light 押韻？',
+            options: ['kite', 'kit', 'hair', 'coat'],
+            answer: 'kite',
+            exp: 'light (/laɪt/) 與 kite (/kaɪt/) 皆為長母音 /aɪ/ + /t/ 押韻。'
+          },
+          // 4 fill_blank
+          {
+            id: 'd2_fb1', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'A: Which cap is yours?  B: The gray cap is ', sentenceAfter: '.',
+            cue: '填入正確的所有格代名詞',
+            answer: 'mine',
+            exp: '問句問 yours（你的），回答要切換成 mine（我的）。'
+          },
+          {
+            id: 'd2_fb2', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: "A: Which jeans are Ken's?  B: The black jeans are ", sentenceAfter: '.',
+            cue: '填入對應 Ken 的所有格代名詞',
+            answer: 'his',
+            exp: 'Ken 是男生，所有格代名詞為 his。'
+          },
+          {
+            id: 'd2_fb3', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'A: Which sweaters are ours?  B: The purple sweaters are ', sentenceAfter: '.',
+            cue: '填入正確的所有格代名詞（你們的）',
+            answer: 'yours',
+            exp: '問句問 ours（我們的），回答要切換成 yours（你們的）。'
+          },
+          {
+            id: 'd2_fb4', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'A: Which blouse is ', sentenceAfter: '?  B: The orange blouse is hers.',
+            cue: '填入對應 hers 的所有格代名詞',
+            answer: 'hers',
+            exp: '問第三人稱「她的」與回答皆用 hers。'
+          },
+          // 4 unscramble
+          {
+            id: 'd2_us1', type: 'unscramble', cat: 'unscramble',
+            promptZh: '那條白色圍巾是你的。',
+            tiles: ['scarf', 'The', 'yours.', 'is', 'white'],
+            answer: 'The white scarf is yours.',
+            exp: '順序：The + 顏色 white + scarf + is + yours.'
+          },
+          {
+            id: 'd2_us2', type: 'unscramble', cat: 'unscramble',
+            promptZh: '那件綠色外套是他的。',
+            tiles: ['his.', 'green', 'is', 'The', 'coat'],
+            answer: 'The green coat is his.',
+            exp: '順序：The green coat + is + his.'
+          },
+          {
+            id: 'd2_us3', type: 'unscramble', cat: 'unscramble',
+            promptZh: '那件黃色洋裝是我的。',
+            tiles: ['is', 'yellow', 'mine.', 'dress', 'The'],
+            answer: 'The yellow dress is mine.',
+            exp: '順序：The yellow dress + is + mine.'
+          },
+          {
+            id: 'd2_us4', type: 'unscramble', cat: 'unscramble',
+            promptZh: '那些粉紅色帽子是女孩們的。',
+            tiles: ['are', 'pink', 'The', "the girls'.", 'hats'],
+            answer: "The pink hats are the girls'.",
+            exp: 'hats 為複數用 are，順序為 The pink hats are the girls’.'
+          },
+          // 3 reading mcq (p.45)
+          {
+            id: 'd2_rd1', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.45】According to "Men Wearing Skirts", some men in ____ like wearing kilts for fun today.',
+            options: ['North America', 'Greece', 'Hungary', 'Canada'],
+            answer: 'North America',
+            exp: '課文提到 Today, some men in North America like wearing kilts for fun.'
+          },
+          {
+            id: 'd2_rd2', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.45】In Greece, ____ wear fustanellas on big days.',
+            options: ['soldiers', 'ranchers', 'students', 'doctors'],
+            answer: 'soldiers',
+            exp: '課文提到希臘的士兵（soldiers）在重要節日會穿傳統百褶裙 fustanella。'
+          },
+          {
+            id: 'd2_rd3', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.45】單字 "in the past" 與 "only" 的中文意思分別是？',
+            options: ['在過去 / 只有', '在未來 / 全部', '在北方 / 經常', '在派對 / 永遠'],
+            answer: '在過去 / 只有',
+            exp: 'past 是「過去」，only 是「只有；僅僅」。'
+          }
+        ]
+      },
+      {
+        day: 3,
+        code: 'DAY 03',
+        title: 'Unit 4 休閒活動與 V-ing',
+        subtitle: 'like / love / enjoy + V-ing × 三單動詞',
+        pages: 'p.48–51',
+        accent: 'blue',
+        flashcards: [
+          { en: 'enjoy', zh: '享受；喜愛', tag: '核心動詞', ex: 'I enjoy camping.' },
+          { en: 'camp → camping', zh: '露營 (直接 +ing)', tag: '直接 +ing', ex: 'enjoy camping' },
+          { en: 'garden → gardening', zh: '做園藝；種花 (直接 +ing)', tag: '直接 +ing', ex: 'like gardening' },
+          { en: 'ski → skiing', zh: '滑雪 (直接 +ing)', tag: '直接 +ing', ex: 'like skiing' },
+          { en: 'travel → traveling', zh: '旅遊 (直接 +ing)', tag: '直接 +ing', ex: 'enjoy traveling' },
+          { en: 'skate → skating', zh: '溜冰 (去 e +ing)', tag: '去 e +ing', ex: 'loves skating' },
+          { en: 'hike → hiking', zh: '健行；爬山 (去 e +ing)', tag: '去 e +ing', ex: 'enjoy hiking' },
+          { en: 'jog → jogging', zh: '慢跑 (重複 g +ing)', tag: '重複字尾', ex: 'enjoy jogging' },
+          { en: 'jump rope', zh: '跳繩 (jumping rope)', tag: '片語', ex: 'enjoy jumping rope' },
+          { en: 'go to the movies', zh: '看電影 (going to the movies)', tag: '片語', ex: 'like going to the movies' },
+          { en: 'weekend', zh: '週末 (on weekends)', tag: '時間名詞', ex: 'on weekends' },
+          { en: 'holiday', zh: '假日 (on holidays)', tag: '時間名詞', ex: 'on holidays' },
+        ],
+        grammarCard: {
+          title: 'Day 3 核心文法防錯卡',
+          rules: [
+            { label: '動名詞規則', text: 'like / love / enjoy 後面要接 V-ing！例如：I enjoy camping on weekends.' },
+            { label: 'V-ing 三種拼字', text: '① 直接 +ing：gardening, skiing, camping, traveling ② 去 e +ing：skating, hiking ③ 重複字尾 +ing：jogging。' },
+            { label: '第三人稱單數 +s', text: '主詞為 He / She / Jill / Tank 時，動詞要加 s：She enjoys gardening. / He loves going to the movies.' },
+          ]
+        },
+        questions: [
+          // 6 listen_spell
+          { id: 'd3_ls1', type: 'listen_spell', cat: 'vocab', audio: 'enjoy', answer: 'enjoy', context: 'I ____ camping on weekends.', hintZh: '享受；喜愛', exp: 'enjoy 拼法為 e-n-j-o-y。' },
+          { id: 'd3_ls2', type: 'listen_spell', cat: 'vocab', audio: 'camp', answer: 'camp', context: 'We like to ____ in the mountains.', hintZh: '露營 (原形)', exp: 'camp (露營) 拼法為 c-a-m-p。' },
+          { id: 'd3_ls3', type: 'listen_spell', cat: 'vocab', audio: 'hike', answer: 'hike', context: 'Let’s ____ up the hill.', hintZh: '健行；爬山 (原形)', exp: 'hike 字尾有不發音的 e，加 ing 時要去 e 變 hiking。' },
+          { id: 'd3_ls4', type: 'listen_spell', cat: 'vocab', audio: 'travel', answer: 'travel', context: 'My family likes to ____.', hintZh: '旅遊 (原形)', exp: 'travel 拼法為 t-r-a-v-e-l。' },
+          { id: 'd3_ls5', type: 'listen_spell', cat: 'vocab', audio: 'weekend', answer: 'weekend', context: 'I play soccer every ____.', hintZh: '週末 (單數)', exp: 'weekend = week + end。' },
+          { id: 'd3_ls6', type: 'listen_spell', cat: 'vocab', audio: 'holiday', answer: 'holiday', context: 'Today is a fun ____!', hintZh: '假日 (單數)', exp: 'holiday 拼法為 h-o-l-i-d-a-y。' },
+          // 6 zh_to_en (V-ing & phrases)
+          { id: 'd3_ze1', type: 'zh_to_en', cat: 'vocab', promptZh: '溜冰', formCue: '請打 V-ing 形式', answer: 'skating', exp: 'skate 字尾去 e 再加 ing → skating。' },
+          { id: 'd3_ze2', type: 'zh_to_en', cat: 'vocab', promptZh: '慢跑', formCue: '請打 V-ing 形式', answer: 'jogging', exp: 'jog 短母音＋單子音，重複字尾 g 再加 ing → jogging。' },
+          { id: 'd3_ze3', type: 'zh_to_en', cat: 'vocab', promptZh: '做園藝；種花', formCue: '請打 V-ing 形式', answer: 'gardening', exp: 'garden 直接加 ing → gardening（注意是 g-a-r-d-e-n）。' },
+          { id: 'd3_ze4', type: 'zh_to_en', cat: 'vocab', promptZh: '滑雪', formCue: '請打 V-ing 形式', answer: 'skiing', exp: 'ski 直接加 ing → skiing（有兩個 i）。' },
+          { id: 'd3_ze5', type: 'zh_to_en', cat: 'vocab', promptZh: '跳繩', formCue: '原形片語 (2 個字)', answer: 'jump rope', exp: '跳繩原形片語為 jump rope。' },
+          { id: 'd3_ze6', type: 'zh_to_en', cat: 'vocab', promptZh: '看電影', formCue: '原形片語 (4 個字)', answer: 'go to the movies', exp: '看電影固定片語為 go to the movies（movies 要加 s）。' },
+          // 4 mcq
+          {
+            id: 'd3_mc1', type: 'mcq', cat: 'grammar',
+            prompt: 'I enjoy jumping rope on weekends. What about Jill?',
+            options: ['She enjoys gardening.', 'She enjoy gardening.', 'She enjoys garden.', 'She enjoys gerpening.'],
+            answer: 'She enjoys gardening.',
+            exp: '主詞 She 為第三人稱單數，enjoy 要加 s（enjoys），且後接 V-ing（gardening）。'
+          },
+          {
+            id: 'd3_mc2', type: 'mcq', cat: 'grammar',
+            prompt: 'I love reading on Sundays. What about Tank?',
+            options: ['He loves going to the movies.', 'He love going to the movies.', 'He loves go to the movies.', 'He loves going to movies.'],
+            answer: 'He loves going to the movies.',
+            exp: 'Tank 為男生第三人稱單數用 He loves，後面片語改為 going to the movies。'
+          },
+          {
+            id: 'd3_mc3', type: 'mcq', cat: 'grammar',
+            prompt: 'They enjoy ____ in the park.',
+            options: ['jogging', 'joging', 'jogeing', 'jog'],
+            answer: 'jogging',
+            exp: 'jog 變 V-ing 要重複字尾 g 再加 ing → jogging。'
+          },
+          {
+            id: 'd3_mc4', type: 'mcq', cat: 'grammar',
+            prompt: 'I like skiing ____ holidays.',
+            options: ['on', 'in', 'at', 'to'],
+            answer: 'on',
+            exp: '在假日 / 在週末固定使用介系詞 on（on holidays / on weekends）。'
+          },
+          // 2 fill_blank
+          {
+            id: 'd3_fb1', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'She ', sentenceAfter: ' gardening on weekends. (提示：enjoy)',
+            cue: '注意第三人稱單數動詞變化',
+            answer: 'enjoys',
+            exp: '主詞 She 是第三人稱單數，動詞 enjoy 必須加 s → enjoys。'
+          },
+          {
+            id: 'd3_fb2', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'We like ', sentenceAfter: ' on holidays. (提示：camp)',
+            cue: '填入正確的 V-ing 形式',
+            answer: 'camping',
+            exp: 'like 後面接 V-ing，camp 直接加 ing → camping。'
+          },
+          // 2 unscramble
+          {
+            id: 'd3_us1', type: 'unscramble', cat: 'unscramble',
+            promptZh: '我週末喜歡露營。',
+            tiles: ['camping', 'I', 'weekends.', 'enjoy', 'on'],
+            answer: 'I enjoy camping on weekends.',
+            exp: '順序：I enjoy camping + on weekends.'
+          },
+          {
+            id: 'd3_us2', type: 'unscramble', cat: 'unscramble',
+            promptZh: '我假日喜歡看電影。',
+            tiles: ['going', 'on', 'I', 'to the movies', 'like', 'holidays.'],
+            answer: 'I like going to the movies on holidays.',
+            exp: '順序：I like + going to the movies + on holidays.'
+          }
+        ]
+      },
+      {
+        day: 4,
+        code: 'DAY 04',
+        title: 'Unit 4 邀約對話＋發音',
+        subtitle: 'How about + V-ing? × Phonics /oʊ/ × 閱讀',
+        pages: 'p.52–55',
+        accent: 'teal',
+        flashcards: [
+          { en: 'How about hiking?', zh: '去健行怎麼樣？(= Do you want to go hiking?)', tag: '邀約句型', ex: 'How about + V-ing?' },
+          { en: "Good idea! Let's go.", zh: '好主意！我們走吧。', tag: '答應邀約', ex: "Good idea! Let's go." },
+          { en: 'No, thank you.', zh: '不用了，謝謝你。', tag: '婉拒邀約', ex: 'No, thank you.' },
+          { en: 'Are you busy today?', zh: '你今天忙嗎？ / Not really. (不太忙)', tag: '情境對話', ex: 'Are you busy today?' },
+          { en: 'soap / road / boat', zh: '肥皂 / 馬路 / 船 (oa 發 /oʊ/)', tag: 'Phonics /oʊ/', ex: 'soap, road, boat, goat, toad' },
+          { en: 'toe / hoe / doe', zh: '腳趾 / 鋤頭 / 母鹿 (oe 發 /oʊ/)', tag: 'Phonics /oʊ/', ex: 'toe, hoe, doe' },
+          { en: 'bone / mole / cone', zh: '骨頭 / 鼴鼠 / 甜筒 (o_e 發 /oʊ/)', tag: 'Phonics /oʊ/', ex: 'bone, mole, rope, pole, cone' },
+          { en: 'worry / headache', zh: '擔心 / 頭痛 (p.55)', tag: '閱讀重點', ex: 'Stress can give you a headache.' },
+          { en: 'comfortable / become / remember', zh: '舒服的 / 變成 / 記得 (p.55)', tag: '閱讀重點', ex: 'Endorphins help you become happy.' },
+        ],
+        grammarCard: {
+          title: 'Day 4 核心文法防錯卡',
+          rules: [
+            { label: '邀約必接 V-ing', text: 'How about + V-ing?（about 是介系詞，後面接 V-ing！如 How about skating / jogging / jumping rope?）。' },
+            { label: '等價句型', text: 'How about hiking? = Do you want to go hiking?' },
+            { label: '長母音 /oʊ/ 三拼法', text: 'oa（soap, road, boat, goat, toad）、oe（toe, hoe, doe）、o_e（bone, mole, rope, pole, cone）。' },
+          ]
+        },
+        questions: [
+          // 7 listen_spell
+          { id: 'd4_ls1', type: 'listen_spell', cat: 'vocab', audio: 'soap', answer: 'soap', context: 'Wash your hands with ____.', hintZh: '肥皂 (oa)', exp: 'soap 使用 oa 拼出長母音 /oʊ/。' },
+          { id: 'd4_ls2', type: 'listen_spell', cat: 'vocab', audio: 'road', answer: 'road', context: 'Cars drive on the long ____.', hintZh: '馬路 (oa)', exp: 'road (馬路) 使用 oa，不是 rode。' },
+          { id: 'd4_ls3', type: 'listen_spell', cat: 'vocab', audio: 'toe', answer: 'toe', context: 'I hurt my big ____ on my foot.', hintZh: '腳趾 (oe)', exp: 'toe (腳趾) 使用 oe。' },
+          { id: 'd4_ls4', type: 'listen_spell', cat: 'vocab', audio: 'bone', answer: 'bone', context: 'The dog likes to chew a ____.', hintZh: '骨頭 (o_e)', exp: 'bone 使用 o_e 拼出長母音 /oʊ/。' },
+          { id: 'd4_ls5', type: 'listen_spell', cat: 'vocab', audio: 'mole', answer: 'mole', context: 'A ____ digs holes underground.', hintZh: '鼴鼠 (o_e)', exp: 'mole (鼴鼠) 拼法為 m-o-l-e。' },
+          { id: 'd4_ls6', type: 'listen_spell', cat: 'vocab', audio: 'boat', answer: 'boat', context: 'We row a ____ on the lake.', hintZh: '船 (oa)', exp: 'boat 使用 oa。' },
+          { id: 'd4_ls7', type: 'listen_spell', cat: 'vocab', audio: 'cone', answer: 'cone', context: 'I want an ice cream ____.', hintZh: '圓錐；甜筒 (o_e)', exp: 'cone 使用 o_e。' },
+          // 4 zh_to_en
+          { id: 'd4_ze1', type: 'zh_to_en', cat: 'vocab', promptZh: '健行；爬山', formCue: '請打 V-ing 形式', answer: 'hiking', exp: 'hike 去 e 加 ing → hiking。' },
+          { id: 'd4_ze2', type: 'zh_to_en', cat: 'vocab', promptZh: '跳繩', formCue: '請打 V-ing 片語 (2 個字)', answer: 'jumping rope', exp: 'jump 直接加 ing → jumping rope。' },
+          { id: 'd4_ze3', type: 'zh_to_en', cat: 'vocab', promptZh: '旅遊', formCue: '請打 V-ing 形式', answer: 'traveling', exp: 'travel 直接加 ing → traveling。' },
+          { id: 'd4_ze4', type: 'zh_to_en', cat: 'vocab', promptZh: '頭痛', formCue: '名詞 (p.55 閱讀重點字)', answer: 'headache', exp: 'headache = head + ache。' },
+          // 4 fill_blank
+          {
+            id: 'd4_fb1', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'How about ', sentenceAfter: '? (提示：skate)',
+            cue: '填入正確的 V-ing 形式',
+            answer: 'skating',
+            exp: 'How about 後接 V-ing，skate 去 e 加 ing → skating。'
+          },
+          {
+            id: 'd4_fb2', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'How about ', sentenceAfter: '? (提示：jog)',
+            cue: '填入正確的 V-ing 形式',
+            answer: 'jogging',
+            exp: 'How about 後接 V-ing，jog 重複 g 加 ing → jogging。'
+          },
+          {
+            id: 'd4_fb3', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'A: Are you busy today?  B: Not ', sentenceAfter: '.',
+            cue: '填入「不太忙」的關鍵字',
+            answer: 'really',
+            exp: 'Not really. 表示「不太忙；沒有很忙」。'
+          },
+          {
+            id: 'd4_fb4', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'Good ', sentenceAfter: "! Let's go.",
+            cue: '填入「好主意」的關鍵字',
+            answer: 'idea',
+            exp: 'Good idea! 表示「好主意！」。'
+          },
+          // 4 unscramble
+          {
+            id: 'd4_us1', type: 'unscramble', cat: 'unscramble',
+            promptZh: '放學後吃冰淇淋怎麼樣？',
+            tiles: ['eating', 'How', 'after school?', 'about', 'ice cream'],
+            answer: 'How about eating ice cream after school?',
+            exp: '順序：How about + eating ice cream + after school?'
+          },
+          {
+            id: 'd4_us2', type: 'unscramble', cat: 'unscramble',
+            promptZh: '你今天忙嗎？',
+            tiles: ['busy', 'Are', 'today?', 'you'],
+            answer: 'Are you busy today?',
+            exp: '順序：Are + you + busy + today?'
+          },
+          {
+            id: 'd4_us3', type: 'unscramble', cat: 'unscramble',
+            promptZh: '好主意！我們走吧。',
+            tiles: ["Let's", 'idea!', 'go.', 'Good'],
+            answer: "Good idea! Let's go.",
+            exp: '順序：Good idea! + Let’s go.'
+          },
+          {
+            id: 'd4_us4', type: 'unscramble', cat: 'unscramble',
+            promptZh: '去看電影怎麼樣？',
+            tiles: ['about', 'going', 'How', 'to the movies?'],
+            answer: 'How about going to the movies?',
+            exp: '順序：How about + going to the movies?'
+          },
+          // 3 reading mcq (p.55)
+          {
+            id: 'd4_rd1', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.55】Stress can make you feel bad and give you a ____.',
+            options: ['headache', 'sweater', 'holiday', 'feather'],
+            answer: 'headache',
+            exp: '課文 Don’t Stress 提到壓力會讓你擔心並造成頭痛（headache）。'
+          },
+          {
+            id: 'd4_rd2', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.55】When you exercise, your body makes endorphins. They help you ____ happy!',
+            options: ['become', 'worry', 'wear', 'forget'],
+            answer: 'become',
+            exp: '課文提到腦內啡（endorphins）能幫助你變得（become）快樂。'
+          },
+          {
+            id: 'd4_rd3', type: 'mcq', cat: 'reading',
+            prompt: '【閱讀 p.55】黃底重點字 "comfortable" 與 "remember" 的意思分別是？',
+            options: ['舒服的 / 記得', '擔心的 / 忘記', '忙碌的 / 享受', '傳統的 / 穿上'],
+            answer: '舒服的 / 記得',
+            exp: 'comfortable 是「舒服的」，remember 是「記得」。'
+          }
+        ]
+      },
+      {
+        day: 5,
+        code: 'DAY 05',
+        title: '雙單元跨章混搭特訓',
+        subtitle: 'Review 2 全題型整合 × CLIL 輕量字彙',
+        pages: 'p.56–59',
+        accent: 'amber',
+        flashcards: [
+          { en: 'area', zh: '地區；區域 (p.58)', tag: 'CLIL 重點', ex: 'the Great Plain area' },
+          { en: 'east', zh: '東方 (p.58)', tag: 'CLIL 重點', ex: 'in the east of Hungary' },
+          { en: 'hard-working', zh: '勤奮的；努力工作的 (p.58)', tag: 'CLIL 重點', ex: 'hard-working people' },
+          { en: 'buttons', zh: '鈕扣 (p.58)', tag: 'CLIL 重點', ex: 'silver buttons' },
+          { en: 'feather', zh: '羽毛 (p.58)', tag: 'CLIL 重點', ex: 'a pretty feather' },
+          { en: 'put on', zh: '穿上 (p.58)', tag: 'CLIL 重點', ex: 'put on my clothes' },
+        ],
+        grammarCard: {
+          title: 'Day 5 跨單元快速辨識清單',
+          rules: [
+            { label: '看見 wearing', text: '檢查 be 動詞（is/are）與單數服飾是否加 a（a yellow blouse / brown boots）。' },
+            { label: '看見 Which', text: '檢查名詞單複數決定 is/are，回答使用所有格代名詞（mine / yours / his / hers / ours / theirs）。' },
+            { label: '看見 enjoy / How about', text: '後方一律接 V-ing！主詞為 He/She 時，enjoy/love/like 要加 s。' },
+          ]
+        },
+        questions: [
+          // 5 listen_spell
+          { id: 'd5_ls1', type: 'listen_spell', cat: 'vocab', audio: 'sweater', answer: 'sweater', context: 'The blue ____ is mine.', hintZh: '毛衣', exp: 'sweater 拼法為 s-w-e-a-t-e-r。' },
+          { id: 'd5_ls2', type: 'listen_spell', cat: 'vocab', audio: 'sneakers', answer: 'sneakers', context: "I'm wearing black ____.", hintZh: '球鞋 (複數)', exp: 'sneakers 成雙加 s。' },
+          { id: 'd5_ls3', type: 'listen_spell', cat: 'vocab', audio: 'pajamas', answer: 'pajamas', context: "Which ____ are Jill's?", hintZh: '睡衣 (複數)', exp: 'pajamas 恆為複數。' },
+          { id: 'd5_ls4', type: 'listen_spell', cat: 'vocab', audio: 'holiday', answer: 'holiday', context: 'We enjoy camping on every ____.', hintZh: '假日', exp: 'holiday 拼法為 h-o-l-i-d-a-y。' },
+          { id: 'd5_ls5', type: 'listen_spell', cat: 'vocab', audio: 'feather', answer: 'feather', context: 'My hat has a pretty ____.', hintZh: '羽毛 (p.58)', exp: 'feather 中間是 ea。' },
+          // 4 zh_to_en
+          { id: 'd5_ze1', type: 'zh_to_en', cat: 'vocab', promptZh: '做園藝', formCue: 'V-ing 形式', answer: 'gardening', exp: 'garden + ing → gardening。' },
+          { id: 'd5_ze2', type: 'zh_to_en', cat: 'vocab', promptZh: '溜冰', formCue: 'V-ing 形式', answer: 'skating', exp: 'skate 去 e + ing → skating。' },
+          { id: 'd5_ze3', type: 'zh_to_en', cat: 'vocab', promptZh: '拖鞋', formCue: '複數名詞', answer: 'slippers', exp: 'slippers 有兩個 p，字尾加 s。' },
+          { id: 'd5_ze4', type: 'zh_to_en', cat: 'vocab', promptZh: '穿上', formCue: '片語 (2 個字, p.58)', answer: 'put on', exp: 'put on 表示「穿上（衣服）」。' },
+          // 4 mcq (Review 2 p.56)
+          {
+            id: 'd5_mc1', type: 'mcq', cat: 'grammar',
+            prompt: "Which pajamas ____ Jill's?",
+            options: ['are', 'is', 'am', 'does'],
+            answer: 'are',
+            exp: 'pajamas 是複數名詞，因此用 are。'
+          },
+          {
+            id: 'd5_mc2', type: 'mcq', cat: 'grammar',
+            prompt: 'I enjoy going to the movies on weekends. What about Jack?（提示：溜冰）',
+            options: ['He enjoys skating.', 'He enjoy skating.', 'He enjoys skate.', 'He enjoys skateing.'],
+            answer: 'He enjoys skating.',
+            exp: 'Jack 是男生第三人稱單數用 He enjoys，skate 去 e 加 ing 變 skating。'
+          },
+          {
+            id: 'd5_mc3', type: 'mcq', cat: 'grammar',
+            prompt: 'We enjoy camping on holidays. What about Jill?（提示：跳繩）',
+            options: ['She enjoys jumping rope.', 'She enjoy jumping rope.', 'She enjoys jump rope.', 'She is enjoys jumping rope.'],
+            answer: 'She enjoys jumping rope.',
+            exp: '主詞 She 搭配 enjoys，後接 V-ing → jumping rope。'
+          },
+          {
+            id: 'd5_mc4', type: 'mcq', cat: 'grammar',
+            prompt: "Which cap is Jack's?（提示：藍色帽子是他的）",
+            options: ['The blue cap is his.', 'The blue cap is hers.', 'The blue cap are his.', 'The blue cap is him.'],
+            answer: 'The blue cap is his.',
+            exp: 'cap 為單數用 is；Jack 為男生，所有格代名詞用 his。'
+          },
+          // 3 fill_blank
+          {
+            id: 'd5_fb1', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: 'Which slippers ', sentenceAfter: ' yours?',
+            cue: '填入正確的 be 動詞',
+            answer: 'are',
+            exp: 'slippers 為複數，搭配 are。'
+          },
+          {
+            id: 'd5_fb2', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: "A: Which pajamas are Jill's?  B: The yellow pajamas are ", sentenceAfter: '.',
+            cue: '填入對應 Jill 的所有格代名詞',
+            answer: 'hers',
+            exp: 'Jill 是女生，所有格代名詞為 hers。'
+          },
+          {
+            id: 'd5_fb3', type: 'fill_blank', cat: 'sentence',
+            sentenceBefore: "I'm wearing a yellow blouse, a blue skirt, and brown ", sentenceAfter: '. (提示：靴子)',
+            cue: '填入複數服飾單字',
+            answer: 'boots',
+            exp: '靴子複數為 boots。'
+          },
+          // 3 unscramble (Review 2 p.57)
+          {
+            id: 'd5_us1', type: 'unscramble', cat: 'unscramble',
+            promptZh: '去露營怎麼樣？',
+            tiles: ['about', 'camping?', 'How'],
+            answer: 'How about camping?',
+            exp: 'Review 2 原題：How about camping?'
+          },
+          {
+            id: 'd5_us2', type: 'unscramble', cat: 'unscramble',
+            promptZh: '那件黑色外套是我的。',
+            tiles: ['coat', 'is', 'mine.', 'The', 'black'],
+            answer: 'The black coat is mine.',
+            exp: 'Review 2 原題：The black coat is mine.'
+          },
+          {
+            id: 'd5_us3', type: 'unscramble', cat: 'unscramble',
+            promptZh: '我週末喜歡做園藝。',
+            tiles: ['enjoy', 'weekends.', 'I', 'on', 'gardening'],
+            answer: 'I enjoy gardening on weekends.',
+            exp: 'Review 2 原題：I enjoy gardening on weekends.'
+          },
+          // 3 CLIL Reading 2 mcq (p.58-59)
+          {
+            id: 'd5_rd1', type: 'mcq', cat: 'reading',
+            prompt: '【CLIL p.58】Andor lives in the Great Plain area, in the ____ of Hungary.',
+            options: ['east', 'west', 'north', 'south'],
+            answer: 'east',
+            exp: '課文第一句：I live in the Great Plain area, in the east of Hungary.'
+          },
+          {
+            id: 'd5_rd2', type: 'mcq', cat: 'reading',
+            prompt: "【CLIL p.58–59】Andor's black vest has silver ____, and his hat has a pretty feather.",
+            options: ['buttons', 'slippers', 'pajamas', 'boots'],
+            answer: 'buttons',
+            exp: '課文細節：黑色背心上有銀色鈕扣（silver buttons）。'
+          },
+          {
+            id: 'd5_rd3', type: 'mcq', cat: 'reading',
+            prompt: '【CLIL p.58】黃底單字 "hard-working" 的中文意思是？',
+            options: ['勤奮的；努力工作的', '忙碌的', '舒服的', '開心的'],
+            answer: '勤奮的；努力工作的',
+            exp: 'hard-working 意為「勤奮的；努力工作的」。'
+          }
+        ]
+      },
+      {
+        day: 6,
+        code: 'DAY 06',
+        title: '弱點修復與魔鬼細節日',
+        subtitle: '歷史錯題清零 × 18 題高頻陷阱魔王關',
+        pages: 'Unit 3 & 4 易錯專攻',
+        accent: 'coral',
+        isRepairDay: true,
+        flashcards: [
+          { en: 'a white blouse', zh: '冠詞 a 在顏色前面！', tag: '魔王陷阱 1', ex: 'NOT white a blouse' },
+          { en: "the girls' / Sam's", zh: '複數直接加 ’；單數加 ’s', tag: '魔王陷阱 2', ex: "The pink hats are the girls'." },
+          { en: 'jogging / skating / gardening', zh: '重複字尾 / 去 e / 直接加 ing', tag: '魔王陷阱 3', ex: 'jogging, skating, gardening' },
+          { en: 'She enjoys / He loves', zh: '第三人稱單數動詞必加 s', tag: '魔王陷阱 4', ex: 'She enjoys gardening.' },
+        ],
+        grammarCard: {
+          title: 'Day 6 考前四大魔王陷阱總檢核',
+          rules: [
+            { label: '陷阱 1：冠詞位置', text: '單數服飾一定是「a + 顏色 + 服飾」（a white blouse），複數服飾絕對不加 a（gray pajamas）。' },
+            { label: '陷阱 2：複數所有格', text: 'the girls’ 的撇號在 s 後面，且後面不重複寫 s。' },
+            { label: '陷阱 3：V-ing 拼字', text: 'jogging（雙 g）、skating / hiking（去 e）、skiing（雙 i）、gardening（注意 a 和 d）。' },
+            { label: '陷阱 4：問答人稱', text: '問 yours → 答 mine；問 ours → 答 yours；問 How about → 必接 V-ing。' },
+          ]
+        },
+        questions: [
+          { id: 'd6_q1', type: 'mcq', cat: 'grammar', prompt: '【陷阱 1】選出完全正確的句子：', options: ['She is wearing a white blouse.', 'She is wearing white a blouse.', 'She is wearing a white blouses.', 'She wearing a white blouse.'], answer: 'She is wearing a white blouse.', exp: '冠詞 a 放顏色前，單數 blouse 不加 s，且要有 be 動詞 is。' },
+          { id: 'd6_q2', type: 'mcq', cat: 'grammar', prompt: '【陷阱 2】Which hats are ____?（那些女孩們的）', options: ["the girls'", "the girl's", 'the girls', "the girls's"], answer: "the girls'", exp: '複數名詞 the girls 所有格直接加撇號：the girls’。' },
+          { id: 'd6_q3', type: 'mcq', cat: 'grammar', prompt: '【陷阱 3】Which pajamas ____ Sam’s?', options: ['are', 'is', 'am', 'be'], answer: 'are', exp: 'pajamas 恆為複數，be 動詞必須用 are。' },
+          { id: 'd6_q4', type: 'mcq', cat: 'grammar', prompt: '【陷阱 4】A: Which sweaters are ours?  B: The purple sweaters are ____.', options: ['yours', 'ours', 'mine', 'theirs'], answer: 'yours', exp: '問「我們的（ours）」，對方回答「你們的（yours）」。' },
+          { id: 'd6_q5', type: 'zh_to_en', cat: 'vocab', promptZh: '慢跑', formCue: 'V-ing 形式（小心字尾！）', answer: 'jogging', exp: 'jog 重複字尾 g 加 ing → jogging。' },
+          { id: 'd6_q6', type: 'zh_to_en', cat: 'vocab', promptZh: '溜冰', formCue: 'V-ing 形式（小心字尾！）', answer: 'skating', exp: 'skate 去 e 加 ing → skating。' },
+          { id: 'd6_q7', type: 'zh_to_en', cat: 'vocab', promptZh: '健行；爬山', formCue: 'V-ing 形式（小心字尾！）', answer: 'hiking', exp: 'hike 去 e 加 ing → hiking。' },
+          { id: 'd6_q8', type: 'zh_to_en', cat: 'vocab', promptZh: '做園藝；種花', formCue: 'V-ing 形式（小心拼字！）', answer: 'gardening', exp: 'garden 直接加 ing → gardening。' },
+          { id: 'd6_q9', type: 'listen_spell', cat: 'vocab', audio: 'blouse', answer: 'blouse', context: 'She is wearing a white ____.', hintZh: '女式襯衫', exp: 'blouse 拼法為 b-l-o-u-s-e。' },
+          { id: 'd6_q10', type: 'listen_spell', cat: 'vocab', audio: 'pajamas', answer: 'pajamas', context: 'The gray ____ are mine.', hintZh: '睡衣 (複數)', exp: 'pajamas 恆為複數，字尾加 s。' },
+          { id: 'd6_q11', type: 'listen_spell', cat: 'vocab', audio: 'knight', answer: 'knight', context: 'The ____ has a shiny sword.', hintZh: '騎士 (igh)', exp: 'knight 字首有不發音的 k。' },
+          { id: 'd6_q12', type: 'listen_spell', cat: 'vocab', audio: 'road', answer: 'road', context: 'Walk carefully on the ____.', hintZh: '馬路 (oa)', exp: 'road 使用 oa 拼出 /oʊ/。' },
+          { id: 'd6_q13', type: 'fill_blank', cat: 'sentence', sentenceBefore: 'He ', sentenceAfter: ' going to the movies. (提示：love)', cue: '注意第三人稱單數', answer: 'loves', exp: '主詞 He 為第三人稱單數，love 必須加 s → loves。' },
+          { id: 'd6_q14', type: 'fill_blank', cat: 'sentence', sentenceBefore: 'How about ', sentenceAfter: ' rope? (提示：jump)', cue: '填入 V-ing 形式', answer: 'jumping', exp: 'How about 後接 V-ing → jumping rope。' },
+          { id: 'd6_q15', type: 'unscramble', cat: 'unscramble', promptZh: '哪一雙拖鞋是你的？', tiles: ['slippers', 'yours?', 'Which', 'are'], answer: 'Which slippers are yours?', exp: 'Review 2 原題：Which slippers are yours?' },
+          { id: 'd6_q16', type: 'unscramble', cat: 'unscramble', promptZh: '去跳繩怎麼樣？', tiles: ['jumping', 'How', 'rope?', 'about'], answer: 'How about jumping rope?', exp: '順序：How about + jumping rope?' },
+          { id: 'd6_q17', type: 'mcq', cat: 'reading', prompt: '【閱讀複習】Which word has the SAME long vowel sound as "pie"?', options: ['light', 'road', 'boat', 'cone'], answer: 'light', exp: 'pie 與 light 皆為長母音 /aɪ/；road, boat, cone 為 /oʊ/。' },
+          { id: 'd6_q18', type: 'mcq', cat: 'reading', prompt: '【閱讀複習】Why did ranchers in Hungary start to wear blue after 1849?', options: ['To say thank you to the soldiers.', 'Because blue was cheaper.', 'Because it never got dirty.', 'To match the horses.'], answer: 'To say thank you to the soldiers.', exp: 'CLIL p.59 Explore More：牧人改穿藍色是為了向士兵表達感謝。' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. STATE & PERSISTENCE (localStorage)
+       ========================================================================== */
+    const STORAGE_KEY = 'eng_sprint_u3u4_v1';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            days: parsed.days || {},           // { 1: { best: 95, rank: 'S', done: true }, ... }
+            finalExam: parsed.finalExam || null, // { best: 92, rank: 'A', attempts: 1, lastDate: '...' }
+            mistakes: parsed.mistakes || {},   // { qId: { count: 2, lastWrong: '...' } }
+            voiceName: parsed.voiceName || '',
+          };
+        }
+      } catch (e) {
+        console.error('Failed to load progress:', e);
+      }
+      return { days: {}, finalExam: null, mistakes: {}, voiceName: '' };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        console.error('Failed to save progress:', e);
+      }
+    }
+
+    // Build flat lookup map of all questions by ID
+    const ALL_QUESTIONS_MAP = {};
+    CURRICULUM.forEach(d => {
+      d.questions.forEach(q => {
+        ALL_QUESTIONS_MAP[q.id] = { ...q, day: d.day, dayTitle: d.title };
+      });
+    });
+
+    const state = {
+      view: 'dashboard', // 'dashboard' | 'briefing' | 'quiz' | 'summary' | 'exam_report'
+      progress: loadProgress(),
+      // Active session
+      session: null,
+      // Keyboard state
+      kbShift: false,
+      // Speech voices
+      voices: [],
+    };
+
+    /* ==========================================================================
+       3. WEB SPEECH API ENGINE (iPadOS Safari Safe)
+       ========================================================================== */
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const all = window.speechSynthesis.getVoices() || [];
+        const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        // Sort: prefer en-US natural voices
+        const preferred = ['Samantha', 'Alex', 'Aaron', 'Nicky', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny'];
+        enVoices.sort((a, b) => {
+          const aUS = a.lang.toLowerCase() === 'en-us' ? 1 : 0;
+          const bUS = b.lang.toLowerCase() === 'en-us' ? 1 : 0;
+          if (aUS !== bUS) return bUS - aUS;
+          const aPref = preferred.some(p => a.name.includes(p)) ? 1 : 0;
+          const bPref = preferred.some(p => b.name.includes(p)) ? 1 : 0;
+          return bPref - aPref;
+        });
+        state.voices = enVoices;
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀', 'coral');
+        return;
+      }
+      try {
+        // Critical for iPadOS Safari: always cancel pending queue first
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        if (state.voices.length > 0) {
+          let chosen = state.voices.find(v => v.name === state.progress.voiceName);
+          if (!chosen) chosen = state.voices[0];
+          utter.voice = chosen;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.error('Speech error:', e);
+      }
+    }
+
+    /* ==========================================================================
+       4. UTILITIES: GRADING, DIFF, RANK, SHUFFLE, TOAST
+       ========================================================================== */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    function expandEquivalents(norm) {
+      const variants = new Set([norm]);
+      const pairs = [
+        ["i'm", "i am"],
+        ["he's", "he is"],
+        ["she's", "she is"],
+        ["they're", "they are"],
+        ["we're", "we are"],
+        ["let's", "let us"],
+      ];
+      pairs.forEach(([shortF, longF]) => {
+        if (norm.includes(shortF)) variants.add(norm.replace(shortF, longF));
+        if (norm.includes(longF)) variants.add(norm.replace(longF, shortF));
+      });
+      return Array.from(variants);
+    }
+
+    function isAnswerCorrect(q, userAns) {
+      if (q.type === 'mcq') {
+        return userAns === q.answer;
+      }
+      const normUser = normalizeText(userAns);
+      const normTarget = normalizeText(q.answer);
+      if (normUser === normTarget) return true;
+      const targetVars = expandEquivalents(normTarget);
+      return targetVars.includes(normUser);
+    }
+
+    function renderLetterDiff(userStr, targetStr) {
+      const u = (userStr || '').replace(/[’‘`]/g, "'").trim();
+      const t = (targetStr || '').trim();
+      const maxLen = Math.max(u.length, t.length);
+      let html = '';
+      for (let i = 0; i < maxLen; i++) {
+        const uc = u[i] || '';
+        const tc = t[i] || '';
+        if (uc && tc && uc.toLowerCase() === tc.toLowerCase()) {
+          html += `<span class="diff-ok">${escapeHtml(uc === ' ' ? '␣' : uc)}</span>`;
+        } else if (uc) {
+          html += `<span class="diff-err">${escapeHtml(uc === ' ' ? '␣' : uc)}</span>`;
+        } else {
+          html += `<span class="diff-err">_</span>`;
+        }
+      }
+      return html || '<span class="diff-err">(未作答)</span>';
+    }
+
+    function getRank(pct) {
+      if (pct >= 95) return { grade: 'S', label: '傳說級精準', color: 'text-amber-600 bg-amber-100 border-amber-300' };
+      if (pct >= 85) return { grade: 'A', label: '戰術高手', color: 'text-emerald-700 bg-emerald-100 border-emerald-300' };
+      if (pct >= 70) return { grade: 'B', label: '穩健達標', color: 'text-blue-700 bg-blue-100 border-blue-300' };
+      return { grade: 'C', label: '需要再補強', color: 'text-rose-700 bg-rose-100 border-rose-300' };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, tone = 'blue') {
+      const el = document.getElementById('toast-root');
+      const colors = {
+        blue: 'bg-cobalt text-white border-blue-700',
+        emerald: 'bg-emeraldacc text-white border-emerald-700',
+        coral: 'bg-coral text-white border-red-700',
+        amber: 'bg-amberacc text-white border-amber-700',
+      };
+      el.innerHTML = `<div class="px-5 py-2.5 rounded-full font-bold text-sm border-2 shadow-lg ${colors[tone] || colors.blue}">${escapeHtml(msg)}</div>`;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    /* ==========================================================================
+       5. SESSION LAUNCHERS (Briefing / Quiz / Mistake Repair / Final Mock Exam)
+       ========================================================================== */
+    let examTimerInterval = null;
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function openDayBriefing(dayNum) {
+      stopExamTimer();
+      const dayObj = CURRICULUM.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      state.view = 'briefing';
+      state.session = {
+        mode: 'day',
+        dayNum,
+        dayObj,
+      };
+      render();
+    }
+
+    function startDayQuiz(dayNum) {
+      stopExamTimer();
+      const dayObj = CURRICULUM.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      const prepared = dayObj.questions.map(q => ({
+        ...q,
+        shuffledOptions: q.options ? shuffle(q.options) : null,
+        shuffledTiles: q.tiles ? shuffle(q.tiles) : null,
+      }));
+      launchQuizSession({
+        mode: 'day',
+        dayNum,
+        title: `${dayObj.code} • ${dayObj.title}`,
+        questions: prepared,
+        isExam: false,
+        isMistakeRound: false,
+      });
+    }
+
+    function startMistakeQuiz(customList = null, title = '🔥 歷史錯題清零特訓') {
+      stopExamTimer();
+      let list = customList;
+      if (!list) {
+        const ids = Object.keys(state.progress.mistakes).filter(id => ALL_QUESTIONS_MAP[id]);
+        if (ids.length === 0) {
+          showToast('太棒了！目前沒有任何待清零的錯題', 'emerald');
+          return;
+        }
+        // Sort by miss count desc
+        ids.sort((a, b) => (state.progress.mistakes[b].count || 0) - (state.progress.mistakes[a].count || 0));
+        list = ids.map(id => ALL_QUESTIONS_MAP[id]);
+      }
+      const prepared = shuffle(list).map(q => ({
+        ...q,
+        shuffledOptions: q.options ? shuffle(q.options) : null,
+        shuffledTiles: q.tiles ? shuffle(q.tiles) : null,
+      }));
+      launchQuizSession({
+        mode: 'mistakes',
+        dayNum: null,
+        title,
+        questions: prepared,
+        isExam: false,
+        isMistakeRound: true,
+      });
+    }
+
+    function startFinalMockExam() {
+      stopExamTimer();
+      // Sample 28 balanced questions: ~90% core (25-26), ~10% reading (2-3)
+      const all = Object.values(ALL_QUESTIONS_MAP);
+      const byType = {
+        listen_spell: shuffle(all.filter(q => q.type === 'listen_spell')),
+        zh_to_en: shuffle(all.filter(q => q.type === 'zh_to_en')),
+        mcq_core: shuffle(all.filter(q => q.type === 'mcq' && q.cat !== 'reading')),
+        fill_blank: shuffle(all.filter(q => q.type === 'fill_blank')),
+        unscramble: shuffle(all.filter(q => q.type === 'unscramble')),
+        reading: shuffle(all.filter(q => q.cat === 'reading')),
+      };
+
+      const selected = [
+        ...byType.listen_spell.slice(0, 6),
+        ...byType.zh_to_en.slice(0, 6),
+        ...byType.mcq_core.slice(0, 6),
+        ...byType.fill_blank.slice(0, 5),
+        ...byType.unscramble.slice(0, 3),
+        ...byType.reading.slice(0, 2),
+      ];
+
+      const prepared = shuffle(selected).map(q => ({
+        ...q,
+        shuffledOptions: q.options ? shuffle(q.options) : null,
+        shuffledTiles: q.tiles ? shuffle(q.tiles) : null,
+      }));
+
+      launchQuizSession({
+        mode: 'final_exam',
+        dayNum: 7,
+        title: '🏆 考前全真總測驗 (28 題模擬考)',
+        questions: prepared,
+        isExam: true,
+        isMistakeRound: false,
+      });
+
+      // Start gentle count-up timer
+      examTimerInterval = setInterval(() => {
+        if (state.view === 'quiz' && state.session && state.session.isExam) {
+          state.session.elapsedSec += 1;
+          const tEl = document.getElementById('exam-timer-display');
+          if (tEl) tEl.textContent = formatDuration(state.session.elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function launchQuizSession({ mode, dayNum, title, questions, isExam, isMistakeRound }) {
+      state.view = 'quiz';
+      state.kbShift = false;
+      state.session = {
+        mode,
+        dayNum,
+        title,
+        questions,
+        isExam,
+        isMistakeRound,
+        idx: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        elapsedSec: 0,
+        // Current question interaction state
+        typed: '',
+        selectedTiles: [], // indices into shuffledTiles
+        selectedOption: null,
+        hintUsed: false,
+        feedback: null, // { correct, userAns }
+        records: [], // { q, userAns, correct }
+      };
+      render();
+    }
+
+    /* ==========================================================================
+       6. QUIZ INTERACTION LOGIC (Custom QWERTY, Tiles, MCQ, Grading)
+       ========================================================================== */
+    function getCurrentQ() {
+      if (!state.session || !state.session.questions) return null;
+      return state.session.questions[state.session.idx];
+    }
+
+    function kbPress(key) {
+      if (state.view !== 'quiz' || !state.session) return;
+      const q = getCurrentQ();
+      if (!q || !['listen_spell', 'zh_to_en', 'fill_blank'].includes(q.type)) return;
+      if (state.session.feedback) return;
+
+      if (key === 'SHIFT') {
+        state.kbShift = !state.kbShift;
+        renderQuizBodyOnly();
+        return;
+      }
+      if (key === 'BACKSPACE') {
+        state.session.typed = state.session.typed.slice(0, -1);
+        updateTypedDisplay();
+        return;
+      }
+      if (key === 'CLEAR') {
+        state.session.typed = '';
+        updateTypedDisplay();
+        return;
+      }
+      if (key === 'SUBMIT') {
+        submitCurrentAnswer();
+        return;
+      }
+      const ch = key === 'SPACE' ? ' ' : (state.kbShift ? key.toUpperCase() : key.toLowerCase());
+      if (state.session.typed.length < 40) {
+        state.session.typed += ch;
+        if (state.kbShift) {
+          state.kbShift = false;
+          renderQuizBodyOnly();
+        } else {
+          updateTypedDisplay();
+        }
+      }
+    }
+
+    function updateTypedDisplay() {
+      const el = document.getElementById('custom-answer-text');
+      if (el) {
+        const val = state.session.typed;
+        el.innerHTML = val
+          ? `<span class="text-ink">${escapeHtml(val)}</span><span class="caret-blink"></span>`
+          : `<span class="text-slate-400 font-medium text-base">請使用下方鍵盤輸入答案...</span><span class="caret-blink"></span>`;
+      }
+    }
+
+    function selectMcqOption(opt) {
+      if (state.view !== 'quiz' || !state.session || state.session.feedback) return;
+      state.session.selectedOption = opt;
+      submitCurrentAnswer();
+    }
+
+    function tapAvailableTile(tileIdx) {
+      if (state.view !== 'quiz' || !state.session || state.session.feedback) return;
+      if (state.session.selectedTiles.includes(tileIdx)) return;
+      state.session.selectedTiles.push(tileIdx);
+      renderQuizBodyOnly();
+    }
+
+    function tapPlacedTile(posIdx) {
+      if (state.view !== 'quiz' || !state.session || state.session.feedback) return;
+      state.session.selectedTiles.splice(posIdx, 1);
+      renderQuizBodyOnly();
+    }
+
+    function resetTiles() {
+      if (state.view !== 'quiz' || !state.session || state.session.feedback) return;
+      state.session.selectedTiles = [];
+      renderQuizBodyOnly();
+    }
+
+    function revealFirstLetter() {
+      if (!state.session || state.session.isExam || state.session.feedback) return;
+      const q = getCurrentQ();
+      if (!q) return;
+      state.session.hintUsed = true;
+      if (!state.session.typed) {
+        state.session.typed = q.answer[0];
+      }
+      renderQuizBodyOnly();
+    }
+
+    function submitCurrentAnswer() {
+      const s = state.session;
+      const q = getCurrentQ();
+      if (!q || s.feedback) return;
+
+      let userAns = '';
+      if (q.type === 'mcq') {
+        userAns = s.selectedOption || '';
+      } else if (q.type === 'unscramble') {
+        userAns = s.selectedTiles.map(i => q.shuffledTiles[i]).join(' ');
+      } else {
+        userAns = s.typed.trim();
+      }
+
+      if (!userAns) {
+        showToast('請先作答再送出喔！', 'amber');
+        return;
+      }
+
+      const correct = isAnswerCorrect(q, userAns);
+      s.records.push({ q, userAns, correct });
+
+      // Update Mistake Bank
+      if (!correct) {
+        if (!state.progress.mistakes[q.id]) {
+          state.progress.mistakes[q.id] = { count: 0, lastWrong: '' };
+        }
+        state.progress.mistakes[q.id].count += 1;
+        state.progress.mistakes[q.id].lastWrong = userAns;
+        saveProgress();
+      } else if (s.isMistakeRound && state.progress.mistakes[q.id]) {
+        // Cleared in mistake round!
+        delete state.progress.mistakes[q.id];
+        saveProgress();
+      }
+
+      if (correct) {
+        s.correctCount += 1;
+        s.combo += 1;
+        if (s.combo > s.maxCombo) s.maxCombo = s.combo;
+      } else {
+        s.combo = 0;
+      }
+
+      // Final Exam mode: NO mid-quiz feedback, jump directly to next question
+      if (s.isExam) {
+        nextQuestion();
+        return;
+      }
+
+      // Practice mode: show immediate feedback
+      s.feedback = { correct, userAns };
+      render();
+    }
+
+    function nextQuestion() {
+      const s = state.session;
+      if (s.idx + 1 >= s.questions.length) {
+        finishSession();
+        return;
+      }
+      s.idx += 1;
+      s.typed = '';
+      s.selectedTiles = [];
+      s.selectedOption = null;
+      s.hintUsed = false;
+      s.feedback = null;
+      state.kbShift = false;
+      render();
+    }
+
+    function finishSession() {
+      stopExamTimer();
+      const s = state.session;
+      const total = s.questions.length;
+      const pct = Math.round((s.correctCount / total) * 100);
+      const rank = getRank(pct);
+
+      if (s.mode === 'day' && s.dayNum) {
+        const prev = state.progress.days[s.dayNum] || { best: 0, rank: 'C', done: false };
+        state.progress.days[s.dayNum] = {
+          best: Math.max(prev.best, pct),
+          rank: pct >= prev.best ? rank.grade : prev.rank,
+          done: true,
+        };
+        saveProgress();
+        state.view = 'summary';
+      } else if (s.mode === 'final_exam') {
+        const prev = state.progress.finalExam || { best: 0, rank: 'C', attempts: 0 };
+        state.progress.finalExam = {
+          best: Math.max(prev.best, pct),
+          rank: pct >= prev.best ? rank.grade : prev.rank,
+          attempts: prev.attempts + 1,
+          lastScore: pct,
+          lastTime: s.elapsedSec,
+        };
+        saveProgress();
+        state.view = 'exam_report';
+      } else {
+        state.view = 'summary';
+      }
+      render();
+    }
+
+    // Physical keyboard support (for PC or iPad Bluetooth keyboard)
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('modal-root').innerHTML.trim() !== '') return;
+      if (state.view !== 'quiz' || !state.session) return;
+      const q = getCurrentQ();
+      if (!q) return;
+
+      if (state.session.feedback) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuestion();
+        }
+        return;
+      }
+
+      if (['listen_spell', 'zh_to_en', 'fill_blank'].includes(q.type)) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          kbPress('SUBMIT');
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          kbPress('BACKSPACE');
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          kbPress('SPACE');
+        } else if (/^[a-zA-Z'\-]$/.test(e.key)) {
+          e.preventDefault();
+          if (state.session.typed.length < 40) {
+            state.session.typed += e.key;
+            updateTypedDisplay();
+          }
+        }
+      }
+    });
+
+    /* ==========================================================================
+       7. MODALS: AUDIO SETTINGS, PARENT MISTAKE BANK, SYNC EXPORT/IMPORT
+       ========================================================================== */
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function openAudioModal() {
+      const voiceOptions = state.voices.length
+        ? state.voices.map(v => `<option value="${escapeHtml(v.name)}" ${state.progress.voiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('')
+        : '<option value="">系統預設英文語音</option>';
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+          <div class="bg-white border-2 border-slate-300 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-ink">🔊 語音引擎設定 (iPadOS)</h3>
+              <button onclick="closeModal()" class="w-10 h-10 rounded-xl bg-slate-100 font-bold text-slate-600">✕</button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">iPadOS Safari 需先點擊按鈕才能啟用語音。建議選擇 <strong>en-US</strong>（如 Samantha / Aaron）發音最自然。</p>
+            <label class="block text-xs font-bold text-slate-500 mb-1">選擇發音人</label>
+            <select id="voice-select" onchange="setVoice(this.value)" class="w-full p-3 rounded-xl border-2 border-slate-300 font-semibold text-sm mb-4 bg-white">
+              <option value="">自動挑選最佳美式英文 (en-US)</option>
+              ${voiceOptions}
+            </select>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="speakText('I enjoy camping on weekends.', 1.0)" class="btn-3d-teal rounded-xl py-3 font-bold text-sm">🔊 測試正常語速</button>
+              <button onclick="speakText('I enjoy camping on weekends.', 0.72)" class="btn-3d rounded-xl py-3 font-bold text-sm bg-white">🐢 測試慢速</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setVoice(name) {
+      state.progress.voiceName = name;
+      saveProgress();
+      speakText('Ready for mission!', 1.0);
+    }
+
+    function openMistakeModal() {
+      const entries = Object.entries(state.progress.mistakes)
+        .filter(([id]) => ALL_QUESTIONS_MAP[id])
+        .sort((a, b) => (b[1].count || 0) - (a[1].count || 0));
+
+      const rowsHtml = entries.length === 0
+        ? `<div class="text-center py-10 text-slate-500 font-bold">目前錯題本是空的！繼續保持高準確率 🎯</div>`
+        : entries.map(([id, info]) => {
+            const q = ALL_QUESTIONS_MAP[id];
+            const label = q.type === 'listen_spell' ? `聽音拼字：${q.hintZh}`
+              : q.type === 'zh_to_en' ? `中打英：${q.promptZh}`
+              : q.type === 'unscramble' ? `重排：${q.promptZh}`
+              : q.type === 'fill_blank' ? `填空：${q.sentenceBefore}___${q.sentenceAfter}`
+              : q.prompt;
+            return `
+              <div class="p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-700">錯 ${info.count} 次</span>
+                    <span class="text-xs font-bold text-slate-500">Day ${q.day}</span>
+                  </div>
+                  <div class="text-sm font-bold text-ink">${escapeHtml(label)}</div>
+                  <div class="text-sm font-extrabold text-emerald-700 mt-0.5">正解：${escapeHtml(q.answer)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="speakText('${escapeHtml(q.audio || q.answer).replace(/'/g, "\\'")}', 0.9)" class="px-3 py-2 rounded-xl bg-white border-2 border-slate-300 text-xs font-bold">🔊</button>
+                  <button onclick="removeMistake('${id}')" class="px-3 py-2 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-700 text-xs font-bold">已學會移除</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+          <div class="bg-white border-2 border-slate-300 rounded-2xl max-w-2xl w-full max-h-[85dvh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b-2 border-slate-200 flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-ink">📋 家長抽考／高頻錯題本 (${entries.length} 題)</h3>
+                <p class="text-xs text-slate-500 font-medium">依答錯次數由高到低排序，考前最後 5 分鐘可直接看此清單口頭抽考</p>
+              </div>
+              <button onclick="closeModal()" class="w-10 h-10 rounded-xl bg-slate-100 font-bold text-slate-600">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto nice-scroll space-y-2.5 flex-1">
+              ${rowsHtml}
+            </div>
+            <div class="p-4 border-t-2 border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+              <button onclick="closeModal()" class="btn-3d bg-white px-4 py-2.5 rounded-xl font-bold text-sm">關閉</button>
+              ${entries.length > 0 ? `<button onclick="closeModal(); startMistakeQuiz()" class="btn-3d-coral px-5 py-2.5 rounded-xl font-bold text-sm">🎯 一鍵啟動錯題清零 (${entries.length} 題)</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function removeMistake(id) {
+      delete state.progress.mistakes[id];
+      saveProgress();
+      openMistakeModal();
+      if (state.view === 'dashboard') render();
+    }
+
+    function openSyncModal() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state.progress))));
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+          <div class="bg-white border-2 border-slate-300 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-ink">💾 跨裝置進度同步</h3>
+              <button onclick="closeModal()" class="w-10 h-10 rounded-xl bg-slate-100 font-bold text-slate-600">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">複製下方代碼貼到另一台裝置（電腦或 iPad），即可同步所有通關紀錄與錯題本。</p>
+
+            <label class="block text-xs font-bold text-slate-500 mb-1">匯出代碼（本機進度）</label>
+            <div class="flex gap-2 mb-4">
+              <textarea id="export-code-box" readonly class="flex-1 p-2.5 rounded-xl border-2 border-slate-300 text-xs font-mono bg-slate-50 h-16 resize-none">${code}</textarea>
+              <button onclick="copySyncCode()" class="btn-3d-blue px-4 rounded-xl font-bold text-sm">複製</button>
+            </div>
+
+            <label class="block text-xs font-bold text-slate-500 mb-1">匯入代碼（還原進度）</label>
+            <div class="flex gap-2 mb-5">
+              <textarea id="import-code-box" placeholder="在此貼上進度代碼..." class="flex-1 p-2.5 rounded-xl border-2 border-slate-300 text-xs font-mono bg-white h-16 resize-none"></textarea>
+              <button onclick="importSyncCode()" class="btn-3d-emerald px-4 rounded-xl font-bold text-sm">匯入</button>
+            </div>
+
+            <div class="pt-4 border-t-2 border-slate-200 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-semibold">需要重新開始所有紀錄？</span>
+              <button onclick="confirmResetModal()" class="px-3.5 py-2 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-700 font-bold text-xs">清除全部進度</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copySyncCode() {
+      const box = document.getElementById('export-code-box');
+      if (!box) return;
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('進度代碼已複製！', 'emerald');
+      } catch (e) {
+        showToast('請手動全選複製代碼', 'amber');
+      }
+    }
+
+    function importSyncCode() {
+      const box = document.getElementById('import-code-box');
+      if (!box || !box.value.trim()) {
+        showToast('請先貼上代碼', 'amber');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+        state.progress = {
+          days: parsed.days || {},
+          finalExam: parsed.finalExam || null,
+          mistakes: parsed.mistakes || {},
+          voiceName: parsed.voiceName || '',
+        };
+        saveProgress();
+        closeModal();
+        showToast('進度已成功還原！', 'emerald');
+        render();
+      } catch (e) {
+        showToast('代碼格式不正確，請確認有完整複製', 'coral');
+      }
+    }
+
+    function confirmResetModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+          <div class="bg-white border-2 border-slate-300 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="text-3xl mb-2">⚠️</div>
+            <h3 class="text-lg font-extrabold text-ink mb-2">確定清除全部進度？</h3>
+            <p class="text-sm text-slate-600 mb-5">這將會刪除 Day 1–6 通關等級、模擬考分數與錯題本紀錄，且無法復原。</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="closeModal()" class="btn-3d bg-white py-2.5 rounded-xl font-bold text-sm">取消</button>
+              <button onclick="doResetAll()" class="btn-3d-coral py-2.5 rounded-xl font-bold text-sm">確定清除</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function doResetAll() {
+      state.progress = { days: {}, finalExam: null, mistakes: {}, voiceName: '' };
+      saveProgress();
+      closeModal();
+      showToast('已重設全部學習紀錄', 'blue');
+      render();
+    }
+
+    /* ==========================================================================
+       8. VIEW RENDERERS
+       ========================================================================== */
+    function render() {
+      const app = document.getElementById('app');
+      if (state.view === 'dashboard') {
+        app.innerHTML = renderDashboard();
+      } else if (state.view === 'briefing') {
+        app.innerHTML = renderBriefing();
+      } else if (state.view === 'quiz') {
+        app.innerHTML = renderQuizShell();
+      } else if (state.view === 'summary') {
+        app.innerHTML = renderSummary();
+      } else if (state.view === 'exam_report') {
+        app.innerHTML = renderExamReport();
+      }
+    }
+
+    function renderQuizBodyOnly() {
+      const body = document.getElementById('quiz-dynamic-body');
+      if (body) {
+        body.innerHTML = renderQuizInteractiveArea();
+      }
+    }
+
+    /* ---------- VIEW 1: DASHBOARD ---------- */
+    function renderDashboard() {
+      const completedDays = CURRICULUM.filter(d => state.progress.days[d.day]?.done).length;
+      const mistakeCount = Object.keys(state.progress.mistakes).filter(id => ALL_QUESTIONS_MAP[id]).length;
+      const pctDone = Math.round((completedDays / 6) * 100);
+      const fe = state.progress.finalExam;
+
+      const dayCards = CURRICULUM.map(d => {
+        const rec = state.progress.days[d.day];
+        const badgeHtml = rec
+          ? `<span class="px-2.5 py-1 rounded-lg border-2 font-extrabold text-xs ${getRank(rec.best).color}">Rank ${rec.rank} • ${rec.best}%</span>`
+          : `<span class="px-2.5 py-1 rounded-lg border-2 border-slate-200 bg-slate-100 text-slate-500 font-bold text-xs">待挑戰</span>`;
+
+        const accentDot = {
+          blue: 'bg-cobalt',
+          teal: 'bg-tealacc',
+          amber: 'bg-amberacc',
+          coral: 'bg-coral',
+        }[d.accent] || 'bg-cobalt';
+
+        return `
+          <button onclick="openDayBriefing(${d.day})" class="mission-card p-5 text-left flex flex-col justify-between w-full hover:border-cobalt">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-slate-500">
+                  <span class="w-2.5 h-2.5 rounded-full ${accentDot}"></span>
+                  ${d.code} • ${d.pages}
+                </span>
+                ${badgeHtml}
+              </div>
+              <h3 class="text-lg font-extrabold text-ink leading-snug">${d.title}</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-1">${d.subtitle}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-cobalt">
+              <span>${d.questions.length} 題實戰 • 約 15–20 分鐘</span>
+              <span>進入任務 →</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 pb-12">
+          <!-- Top Mission Control Bar -->
+          <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-cobalt font-extrabold text-xs tracking-wide mb-1.5">
+                <span>⚡ MISSION CONTROL</span>
+                <span>•</span>
+                <span>UNIT 3 & UNIT 4</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black text-ink tracking-tight">英語考前 6+1 特訓營</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openAudioModal()" class="btn-3d bg-white px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-ink flex items-center gap-1.5">
+                <span>🔊</span><span>測試發音</span>
+              </button>
+              <button onclick="openMistakeModal()" class="btn-3d bg-white px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-ink flex items-center gap-1.5">
+                <span>📋</span><span>錯題本</span>
+                ${mistakeCount > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-coral text-white text-xs font-extrabold">${mistakeCount}</span>` : ''}
+              </button>
+              <button onclick="openSyncModal()" class="btn-3d bg-white px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-ink">
+                💾 同步
+              </button>
+            </div>
+          </header>
+
+          <!-- Overall Mastery Bar -->
+          <section class="mission-card p-5 mb-6 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+              <div class="font-extrabold text-sm text-ink">6 天特訓進度：已完成 <span class="text-cobalt">${completedDays} / 6</span> 天</div>
+              <div class="text-xs font-bold text-slate-500">待清零錯題：<span class="${mistakeCount > 0 ? 'text-coral' : 'text-emeraldacc'} font-extrabold">${mistakeCount} 題</span></div>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-cobalt rounded-full transition-all duration-300" style="width: ${pctDone}%"></div>
+            </div>
+          </section>
+
+          <!-- 6-Day Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            ${dayCards}
+          </div>
+
+          <!-- Independent Day 7: Final Mock Exam Card -->
+          <section class="rounded-2xl border-2 border-slate-800 bg-slate-900 text-white p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold mb-2">
+                🏆 FINAL BOSS • 考前獨立總測驗
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight">Unit 3 & Unit 4 全真模擬考 (28 題)</h2>
+              <p class="text-sm text-slate-300 mt-1">全程無提示、隨機出題與選項洗牌、百分制計分＋五大能力分析＋逐題詳解報告。</p>
+              ${fe ? `
+                <div class="mt-3 inline-flex items-center gap-3 text-xs font-bold text-amber-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                  <span>最高紀錄：${fe.best} 分 (Rank ${fe.rank})</span>
+                  <span>•</span>
+                  <span>已挑戰 ${fe.attempts} 次</span>
+                </div>
+              ` : ''}
+            </div>
+            <button onclick="startFinalMockExam()" class="btn-3d-amber px-6 py-3.5 rounded-xl font-black text-base text-slate-950 whitespace-nowrap w-full md:w-auto">
+              🚀 開始考前總測驗
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ---------- VIEW 2: BRIEFING (Stage 1: 3-min Quick Review) ---------- */
+    function renderBriefing() {
+      const { dayObj } = state.session;
+      const mistakeCount = Object.keys(state.progress.mistakes).filter(id => ALL_QUESTIONS_MAP[id]).length;
+
+      const cardsHtml = dayObj.flashcards.map(fc => `
+        <button onclick="speakText('${escapeHtml(fc.en.split('→')[0].split('/')[0].trim()).replace(/'/g, "\\'")}', 0.95)" class="bg-white border-2 border-slate-200 hover:border-cobalt rounded-xl p-3.5 text-left transition active:scale-95 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-base font-extrabold text-ink">${escapeHtml(fc.en)}</span>
+            <span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">🔊</span>
+          </div>
+          <div class="text-xs font-bold text-cobalt">${escapeHtml(fc.zh)}</div>
+          <div class="text-[11px] font-semibold text-slate-400 mt-1">${escapeHtml(fc.tag)}</div>
+        </button>
+      `).join('');
+
+      const rulesHtml = dayObj.grammarCard.rules.map(r => `
+        <div class="flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 font-extrabold text-xs whitespace-nowrap mt-0.5">${escapeHtml(r.label)}</span>
+          <p class="text-sm font-semibold text-slate-700 leading-relaxed">${escapeHtml(r.text)}</p>
+        </div>
+      `).join('');
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 pb-12">
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <button onclick="state.view='dashboard'; render()" class="btn-3d bg-white px-4 py-2 rounded-xl font-bold text-sm">← 返回大廳</button>
+            <div class="text-center">
+              <div class="text-xs font-extrabold text-slate-500">${dayObj.code} • ${dayObj.pages}</div>
+              <h2 class="text-lg sm:text-xl font-black text-ink">${dayObj.title}</h2>
+            </div>
+            <button onclick="startDayQuiz(${dayObj.day})" class="btn-3d-blue px-4 py-2 rounded-xl font-bold text-sm">直接測驗 →</button>
+          </div>
+
+          ${dayObj.isRepairDay ? `
+            <div class="mb-5 p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-base font-black text-rose-800">🔥 階段 A：先清零 Day 1–5 歷史錯題</h3>
+                <p class="text-xs font-semibold text-rose-700 mt-1">目前錯題本共有 <strong>${mistakeCount} 題</strong>，建議先將歷史錯題全部清零，再挑戰下方 18 題魔王細節關！</p>
+              </div>
+              <button onclick="startMistakeQuiz()" ${mistakeCount === 0 ? 'disabled' : ''} class="${mistakeCount > 0 ? 'btn-3d-coral' : 'bg-slate-200 text-slate-400 border-2 border-slate-300'} px-5 py-3 rounded-xl font-extrabold text-sm whitespace-nowrap">
+                ${mistakeCount > 0 ? `🔥 清零歷史錯題 (${mistakeCount} 題)` : '✅ 歷史錯題已全數清零'}
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Grammar Rule Card -->
+          <section class="mission-card p-5 mb-5 border-teal-300 bg-teal-50/40">
+            <h3 class="text-base font-black text-teal-900 mb-3">🎯 ${escapeHtml(dayObj.grammarCard.title)}</h3>
+            <div class="space-y-2.5">${rulesHtml}</div>
+          </section>
+
+          <!-- Interactive Flashcards -->
+          <section class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-extrabold text-ink">⚡ 觀念微複習（點擊卡片聽美式發音）</h3>
+              <span class="text-xs font-bold text-slate-500">共 ${dayObj.flashcards.length} 張重點卡</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${cardsHtml}
+            </div>
+          </section>
+
+          <!-- Primary CTA -->
+          <div class="flex justify-center">
+            <button onclick="startDayQuiz(${dayObj.day})" class="btn-3d-blue w-full sm:w-auto px-10 py-4 rounded-2xl font-black text-lg">
+              ${dayObj.isRepairDay ? '⚡ 挑戰魔鬼細節特訓 (18 題)' : `🚀 開始 ${dayObj.code} 實戰測驗 (${dayObj.questions.length} 題)`}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- VIEW 3: QUIZ SHELL (100dvh, No Scroll on iPad 8) ---------- */
+    function renderQuizShell() {
+      const s = state.session;
+      const total = s.questions.length;
+      const progressPct = Math.round(((s.idx) / total) * 100);
+
+      return `
+        <div class="quiz-shell max-w-4xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3">
+          <!-- Compact Top Bar -->
+          <header class="flex items-center justify-between gap-3 mb-2 shrink-0">
+            <button onclick="confirmExitQuiz()" class="btn-3d bg-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm min-h-[40px]">✕ 離開</button>
+            <div class="flex-1 mx-1">
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                <span class="text-slate-600 truncate">${escapeHtml(s.title)}</span>
+                <span class="text-cobalt ml-2 whitespace-nowrap">${s.idx + 1} / ${total}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${s.isExam ? 'bg-amberacc' : 'bg-cobalt'} rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+            ${s.isExam ? `
+              <div class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono font-extrabold text-xs sm:text-sm whitespace-nowrap">
+                ⏱ <span id="exam-timer-display">${formatDuration(s.elapsedSec)}</span>
+              </div>
+            ` : `
+              <div class="px-3 py-1.5 rounded-xl ${s.combo >= 3 ? 'bg-amber-100 text-amber-700 border-2 border-amber-300' : 'bg-slate-200 text-slate-600'} font-extrabold text-xs whitespace-nowrap">
+                🔥 連擊 x${s.combo}
+              </div>
+            `}
+          </header>
+
+          <!-- Dynamic Body (Question + Input/Options/Keyboard/Feedback) -->
+          <div id="quiz-dynamic-body" class="flex-1 flex flex-col justify-between min-h-0">
+            ${renderQuizInteractiveArea()}
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmExitQuiz() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+          <div class="bg-white border-2 border-slate-300 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <h3 class="text-lg font-extrabold text-ink mb-2">要離開目前的測驗嗎？</h3>
+            <p class="text-sm text-slate-600 mb-5">本輪尚未結算的分數不會保存，但已經答錯的題目已記錄到錯題本。</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="closeModal()" class="btn-3d bg-white py-2.5 rounded-xl font-bold text-sm">繼續作答</button>
+              <button onclick="stopExamTimer(); closeModal(); state.view='dashboard'; render()" class="btn-3d-coral py-2.5 rounded-xl font-bold text-sm">返回大廳</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizInteractiveArea() {
+      const s = state.session;
+      const q = getCurrentQ();
+      if (!q) return '';
+
+      const typeBadges = {
+        listen_spell: { text: '🎧 聽音拼字', cls: 'bg-teal-100 text-teal-800' },
+        zh_to_en: { text: '⌨️ 中文打英文', cls: 'bg-blue-100 text-blue-800' },
+        mcq: { text: q.cat === 'reading' ? '📖 閱讀重點選擇' : '⚡ 文法與單複數選擇', cls: 'bg-indigo-100 text-indigo-800' },
+        fill_blank: { text: '✏️ 句型關鍵格填空', cls: 'bg-amber-100 text-amber-800' },
+        unscramble: { text: '🧩 積木句型重排', cls: 'bg-purple-100 text-purple-800' },
+      }[q.type];
+
+      let promptHtml = '';
+      if (q.type === 'listen_spell') {
+        const slots = q.answer.split('').map(c => c === ' ' ? '&nbsp;&nbsp;' : '_').join(' ');
+        promptHtml = `
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mb-3">
+            <button onclick="speakText('${escapeHtml(q.audio).replace(/'/g, "\\'")}', 1.0)" class="btn-3d-teal px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <span>🔊</span><span>正常語速</span>
+            </button>
+            <button onclick="speakText('${escapeHtml(q.audio).replace(/'/g, "\\'")}', 0.72)" class="btn-3d bg-white px-4 py-2.5 rounded-xl font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+              <span>🐢</span><span>慢速</span>
+            </button>
+            ${!s.isExam && !s.feedback ? `
+              <button onclick="revealFirstLetter()" class="btn-3d bg-amber-50 border-amber-300 text-amber-800 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm">
+                💡 提示首字母
+              </button>
+            ` : ''}
+          </div>
+          <div class="text-center">
+            <div class="text-base sm:text-lg font-extrabold text-ink bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 inline-block mb-1.5">
+              ${escapeHtml(q.context)}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-500">
+              提示：${escapeHtml(q.hintZh)} &nbsp;•&nbsp; 字數：<span class="font-mono tracking-widest text-cobalt">${slots}</span>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'zh_to_en') {
+        promptHtml = `
+          <div class="text-center py-1">
+            <div class="text-2xl sm:text-3xl font-black text-ink mb-1.5">${escapeHtml(q.promptZh)}</div>
+            <div class="inline-flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-600">${escapeHtml(q.formCue)}</span>
+              ${!s.isExam && !s.feedback ? `<button onclick="revealFirstLetter()" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">💡 提示首字母</button>` : ''}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'fill_blank') {
+        promptHtml = `
+          <div class="text-center py-1">
+            <div class="text-lg sm:text-2xl font-extrabold text-ink leading-relaxed mb-2">
+              ${escapeHtml(q.sentenceBefore)}<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-blue-100 border-2 border-cobalt text-cobalt">____</span>${escapeHtml(q.sentenceAfter)}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-500">${escapeHtml(q.cue)}</div>
+          </div>
+        `;
+      } else if (q.type === 'mcq') {
+        promptHtml = `
+          <div class="text-center py-2">
+            <div class="text-lg sm:text-xl font-extrabold text-ink leading-relaxed">${escapeHtml(q.prompt)}</div>
+          </div>
+        `;
+      } else if (q.type === 'unscramble') {
+        promptHtml = `
+          <div class="text-center py-1">
+            <div class="text-xs font-bold text-slate-500 mb-1">點擊下方積木，排出正確英文句子：</div>
+            <div class="text-lg sm:text-xl font-black text-ink">${escapeHtml(q.promptZh)}</div>
+          </div>
+        `;
+      }
+
+      // Interaction Area (depends on type & feedback state)
+      let lowerArea = '';
+
+      if (s.feedback) {
+        // Feedback Panel (Practice Mode only)
+        const ok = s.feedback.correct;
+        const praise = ok
+          ? (s.combo >= 3 ? `精準命中！連擊 x${s.combo}！` : '精準命中！完全正確')
+          : '差一點，看看關鍵規則：';
+
+        const diffBlock = (!ok && ['listen_spell', 'zh_to_en', 'fill_blank'].includes(q.type))
+          ? `<div class="mt-2 text-sm font-bold text-slate-700">你的拼法對照：${renderLetterDiff(s.feedback.userAns, q.answer)}</div>`
+          : (!ok ? `<div class="mt-1.5 text-sm font-bold text-rose-700">你的答案：${escapeHtml(s.feedback.userAns)}</div>` : '');
+
+        lowerArea = `
+          <div class="rounded-2xl border-2 ${ok ? 'border-emerald-400 bg-emerald-50' : 'border-rose-400 bg-rose-50'} p-4 sm:p-5 mt-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex-1">
+                <div class="text-base sm:text-lg font-black ${ok ? 'text-emerald-800' : 'text-rose-800'}">
+                  ${ok ? '✅' : '❌'} ${praise}
+                </div>
+                ${diffBlock}
+                <div class="mt-1.5 text-base font-extrabold text-ink">
+                  正確答案：<span class="text-emerald-700">${escapeHtml(q.answer)}</span>
+                  <button onclick="speakText('${escapeHtml(q.audio || q.answer).replace(/'/g, "\\'")}', 0.95)" class="ml-2 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold">🔊 朗讀</button>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm font-semibold text-slate-700">💡 ${escapeHtml(q.exp)}</p>
+              </div>
+              <button onclick="nextQuestion()" class="${ok ? 'btn-3d-emerald' : 'btn-3d-blue'} px-7 py-3.5 rounded-xl font-black text-base whitespace-nowrap">
+                ${s.idx + 1 >= s.questions.length ? '查看結算 →' : '下一題 →'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'mcq') {
+        const optsHtml = q.shuffledOptions.map((opt, idx) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          return `
+            <button onclick="selectMcqOption('${escapeHtml(opt).replace(/'/g, "\\'")}')" class="btn-3d bg-white hover:border-cobalt hover:bg-blue-50/40 rounded-2xl p-4 text-left flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-300 font-black text-slate-700 flex items-center justify-center shrink-0">${letters[idx]}</span>
+              <span class="text-base sm:text-lg font-extrabold text-ink leading-snug">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+        lowerArea = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-auto py-2">${optsHtml}</div>`;
+      } else if (q.type === 'unscramble') {
+        const placedHtml = s.selectedTiles.length
+          ? s.selectedTiles.map((tileIdx, posIdx) => `
+              <button onclick="tapPlacedTile(${posIdx})" class="btn-3d-blue px-4 py-2.5 rounded-xl font-extrabold text-base">
+                ${escapeHtml(q.shuffledTiles[tileIdx])}
+              </button>
+            `).join('')
+          : `<span class="text-slate-400 font-bold text-sm">請依序點擊下方字卡排出句子...</span>`;
+
+        const availHtml = q.shuffledTiles.map((word, tileIdx) => {
+          const used = s.selectedTiles.includes(tileIdx);
+          return `
+            <button onclick="tapAvailableTile(${tileIdx})" ${used ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl font-extrabold text-base ${used ? 'bg-slate-200 text-slate-300 border-2 border-dashed border-slate-300' : 'btn-3d bg-white text-ink'}">
+              ${escapeHtml(word)}
+            </button>
+          `;
+        }).join('');
+
+        lowerArea = `
+          <div class="flex flex-col gap-3 my-auto">
+            <!-- Answer Tray -->
+            <div class="min-h-[76px] bg-blue-50/60 border-2 border-cobalt/40 rounded-2xl p-3 flex flex-wrap items-center gap-2">
+              ${placedHtml}
+            </div>
+            <!-- Available Tiles -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 py-2">
+              ${availHtml}
+            </div>
+            <!-- Action Row -->
+            <div class="grid grid-cols-3 gap-3">
+              <button onclick="resetTiles()" class="btn-3d bg-white py-3 rounded-xl font-extrabold text-sm">↺ 重排</button>
+              <button onclick="submitCurrentAnswer()" class="col-span-2 btn-3d-blue py-3 rounded-xl font-black text-base">送出答案 ✓</button>
+            </div>
+          </div>
+        `;
+      } else {
+        // Typing Question: Custom Answer Display + Built-in QWERTY Keyboard
+        const typedContent = s.typed
+          ? `<span class="text-ink">${escapeHtml(s.typed)}</span><span class="caret-blink"></span>`
+          : `<span class="text-slate-400 font-medium text-base">請使用下方鍵盤輸入答案...</span><span class="caret-blink"></span>`;
+
+        lowerArea = `
+          <div class="flex flex-col gap-2.5 mt-2">
+            <!-- Custom Answer Box (NO native <input> so iPadOS keyboard never pops up) -->
+            <div id="custom-answer-text" class="w-full min-h-[54px] bg-white border-2 border-cobalt rounded-2xl px-4 py-2.5 flex items-center justify-center text-2xl font-black tracking-wide shadow-inner">
+              ${typedContent}
+            </div>
+            ${renderCustomKeyboard()}
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Question Card -->
+        <div class="mission-card p-4 sm:p-5 flex-1 flex flex-col justify-center min-h-0">
+          <div class="flex justify-center mb-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${typeBadges.cls}">${typeBadges.text}</span>
+          </div>
+          ${promptHtml}
+        </div>
+        <!-- Lower Interactive Area -->
+        <div class="shrink-0 mt-2">
+          ${lowerArea}
+        </div>
+      `;
+    }
+
+    function renderCustomKeyboard() {
+      const r1 = ['q','w','e','r','t','y','u','i','o','p'];
+      const r2 = ['a','s','d','f','g','h','j','k','l',"'"];
+      const r3 = ['z','x','c','v','b','n','m','-'];
+
+      const mkKey = (ch) => {
+        const display = state.kbShift && /^[a-z]$/.test(ch) ? ch.toUpperCase() : ch;
+        const safeArg = ch === "'" ? "\\'" : ch;
+        return `<button type="button" onclick="kbPress('${safeArg}')" class="kb-key flex-1">${display}</button>`;
+      };
+
+      return `
+        <div class="bg-slate-200/80 border-2 border-slate-300 rounded-2xl p-2 space-y-1.5">
+          <!-- Row 1 -->
+          <div class="flex gap-1 sm:gap-1.5">${r1.map(mkKey).join('')}</div>
+          <!-- Row 2 -->
+          <div class="flex gap-1 sm:gap-1.5 px-1 sm:px-3">${r2.map(mkKey).join('')}</div>
+          <!-- Row 3 -->
+          <div class="flex gap-1 sm:gap-1.5">
+            <button type="button" onclick="kbPress('SHIFT')" class="kb-key kb-key-fn px-2 sm:px-3 ${state.kbShift ? 'active-shift' : ''}" style="flex:1.4">⇧ 大小寫</button>
+            ${r3.map(mkKey).join('')}
+            <button type="button" onclick="kbPress('BACKSPACE')" class="kb-key kb-key-fn px-2 sm:px-3" style="flex:1.4">⌫ 刪除</button>
+          </div>
+          <!-- Row 4 -->
+          <div class="flex gap-1.5">
+            <button type="button" onclick="kbPress('CLEAR')" class="kb-key kb-key-fn" style="flex:1.2">清除</button>
+            <button type="button" onclick="kbPress('SPACE')" class="kb-key" style="flex:2.8">空白鍵 (Space)</button>
+            <button type="button" onclick="kbPress('SUBMIT')" class="btn-3d-blue rounded-xl font-black text-base min-h-[46px]" style="flex:1.8">送出答案 ✓</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- VIEW 4: PRACTICE SUMMARY (Stage 3: Mistake Clearance) ---------- */
+    function renderSummary() {
+      const s = state.session;
+      const total = s.questions.length;
+      const pct = Math.round((s.correctCount / total) * 100);
+      const rank = getRank(pct);
+      const missed = s.records.filter(r => !r.correct).map(r => r.q);
+
+      return `
+        <div class="max-w-2xl mx-auto px-4 py-8">
+          <div class="mission-card p-6 sm:p-8 text-center">
+            <div class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm mb-3 ${rank.color}">
+              RANK ${rank.grade} • ${rank.label}
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-ink mb-1">${escapeHtml(s.title)} 完成！</h2>
+            <p class="text-sm font-semibold text-slate-500 mb-6">答對 ${s.correctCount} / ${total} 題 • 最高連擊 x${s.maxCombo}</p>
+
+            <div class="text-5xl sm:text-6xl font-black text-cobalt mb-6">${pct}<span class="text-2xl text-slate-400">分</span></div>
+
+            ${missed.length > 0 ? `
+              <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 mb-6 text-left">
+                <div class="font-extrabold text-rose-800 text-sm mb-1">🎯 階段 3：當日錯題快刷（剩餘 ${missed.length} 題）</div>
+                <p class="text-xs font-semibold text-rose-700">趁記憶最新鮮，立刻把剛剛答錯的 ${missed.length} 題全部刷對清零！</p>
+              </div>
+              <button onclick="startSessionMissedRetry()" class="btn-3d-coral w-full py-4 rounded-2xl font-black text-lg mb-3">
+                🔥 立刻清零這 ${missed.length} 題錯題
+              </button>
+            ` : `
+              <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 mb-6">
+                <div class="font-extrabold text-emerald-800 text-base">🏆 完美通關！零錯題達標</div>
+              </div>
+            `}
+
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="state.view='dashboard'; render()" class="btn-3d bg-white py-3.5 rounded-xl font-bold text-sm">返回任務大廳</button>
+              ${s.dayNum ? `<button onclick="startDayQuiz(${s.dayNum})" class="btn-3d-blue py-3.5 rounded-xl font-bold text-sm">再挑戰一次</button>` : `<button onclick="openMistakeModal()" class="btn-3d-blue py-3.5 rounded-xl font-bold text-sm">查看錯題本</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSessionMissedRetry() {
+      const missed = state.session.records.filter(r => !r.correct).map(r => r.q);
+      startMistakeQuiz(missed, '🔥 當日錯題清零快刷');
+    }
+
+    /* ---------- VIEW 5: FINAL MOCK EXAM 100-POINT REPORT ---------- */
+    function renderExamReport() {
+      const s = state.session;
+      const total = s.questions.length;
+      const pct = Math.round((s.correctCount / total) * 100);
+      const rank = getRank(pct);
+
+      // Category breakdown
+      const cats = [
+        { key: 'vocab', label: '單字拼寫' },
+        { key: 'grammar', label: '文法與單複數' },
+        { key: 'sentence', label: '句型填空' },
+        { key: 'unscramble', label: '句型重排' },
+        { key: 'reading', label: '閱讀重點' },
+      ];
+      const catHtml = cats.map(c => {
+        const items = s.records.filter(r => r.q.cat === c.key);
+        if (items.length === 0) return '';
+        const ok = items.filter(r => r.correct).length;
+        const cp = Math.round((ok / items.length) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+              <span class="text-slate-700">${c.label}</span>
+              <span class="${cp >= 80 ? 'text-emerald-700' : 'text-rose-700'}">${ok}/${items.length} (${cp}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${cp >= 80 ? 'bg-emeraldacc' : 'bg-coral'} rounded-full" style="width:${cp}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const reviewRows = s.records.map((r, i) => `
+        <div class="p-3.5 rounded-xl border-2 ${r.correct ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/60'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-black ${r.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${r.correct ? '✅' : '❌'} 第 ${i + 1} 題
+            </span>
+            <button onclick="speakText('${escapeHtml(r.q.audio || r.q.answer).replace(/'/g, "\\'")}', 0.95)" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-xs font-bold">🔊</button>
+          </div>
+          <div class="text-sm font-bold text-ink">
+            ${escapeHtml(r.q.prompt || r.q.promptZh || r.q.context || (r.q.sentenceBefore + '____' + r.q.sentenceAfter))}
+          </div>
+          <div class="mt-1 text-xs sm:text-sm font-bold">
+            <span class="text-slate-500">你的作答：</span><span class="${r.correct ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(r.userAns)}</span>
+            ${!r.correct ? ` &nbsp;•&nbsp; <span class="text-slate-500">正解：</span><span class="text-emerald-700 font-extrabold">${escapeHtml(r.q.answer)}</span>` : ''}
+          </div>
+          <div class="mt-1 text-xs font-semibold text-slate-600">💡 ${escapeHtml(r.q.exp)}</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-12">
+          <div class="mission-card p-6 mb-5">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-slate-100 pb-5 mb-5">
+              <div class="text-center sm:text-left">
+                <span class="inline-block px-3 py-1 rounded-full border-2 font-black text-xs mb-2 ${rank.color}">
+                  RANK ${rank.grade} • ${rank.label}
+                </span>
+                <h2 class="text-2xl font-black text-ink">🏆 考前總測驗成績單</h2>
+                <p class="text-xs font-bold text-slate-500 mt-1">作答時間：${formatDuration(s.elapsedSec)} • 答對 ${s.correctCount} / ${total} 題</p>
+              </div>
+              <div class="text-5xl font-black text-cobalt">${pct}<span class="text-xl text-slate-400"> 分</span></div>
+            </div>
+
+            <h3 class="text-sm font-extrabold text-slate-600 mb-3">五大能力答對率分析</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5">
+              ${catHtml}
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button onclick="state.view='dashboard'; render()" class="btn-3d bg-white px-5 py-3 rounded-xl font-bold text-sm">返回任務大廳</button>
+              <button onclick="startFinalMockExam()" class="btn-3d-amber text-slate-950 px-5 py-3 rounded-xl font-black text-sm">🔄 重新抽題再考一次</button>
+              <button onclick="openMistakeModal()" class="btn-3d-blue px-5 py-3 rounded-xl font-bold text-sm">📋 查看錯題本</button>
+            </div>
+          </div>
+
+          <h3 class="text-base font-black text-ink mb-3">📝 逐題詳解檢討 (${total} 題)</h3>
+          <div class="space-y-2.5">
+            ${reviewRows}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. BOOTSTRAP
+       ========================================================================== */
+    window.onload = function () {
+      initVoices();
+      render();
+    };
+  </script>
+</body>
+</html>
